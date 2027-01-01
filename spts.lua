@@ -4559,6 +4559,9 @@ function Fn.isBtChainedRetreatLethal(zoneArrivalTick, now, hpRatio, hpDrop1s, re
  if dwell < 8.0 and hp < 0.25 then return true end
  return false
 end
+function Fn.shouldBlacklistChainedBtRetreat(isLethal)
+ return isLethal == true
+end
 function Fn.shouldPreserveChainDuringMove(preserveChains, inZone, dist, targetChainTier, activeChainTier)
  if preserveChains ~= true then return false end
  local d = tonumber(dist) or math.huge
@@ -4659,22 +4662,9 @@ function Fn.recordBtRetreat(btVal, now, isLethal, reason)
  local inZone = (State.zoneArrivalTick > 0) or (State.btInZoneTick > 0 and (now - State.btInZoneTick) <= 6.0)
  if not inZone then return false end
  local chain = pick.chain or 0
- if chain > 0 and isLethal then
-  return Fn.markBtCandidateUnsafe(pick, btVal, "lethal", reason)
- elseif chain > 0 then
-  State.btRetreatHistory = State.btRetreatHistory or {}
-  local key = Fn.btCandKey(chain, pick.idx)
-  local hist = State.btRetreatHistory[key]
-  if hist and (now - (hist.lastTick or 0)) <= 180.0 then
-   hist.count = (hist.count or 1) + 1
-   hist.lastTick = now
-  else
-   hist = { count = 1, lastTick = now }
-   State.btRetreatHistory[key] = hist
-  end
-  if Fn.isBtDrainConfirmed(hist.count) then
-   State.btRetreatHistory[key] = nil
-   return Fn.markBtCandidateUnsafe(pick, btVal, "drain", reason)
+ if chain > 0 then
+  if Fn.shouldBlacklistChainedBtRetreat(isLethal) then
+   return Fn.markBtCandidateUnsafe(pick, btVal, "lethal", reason)
   end
   return false
  end
