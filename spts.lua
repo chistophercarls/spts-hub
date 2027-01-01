@@ -3,7 +3,7 @@
 -- then refreshes spts_cache.lua / SPTS_Source, so a broken build can never
 -- poison the re-exec cache.
 local __SPTS_SRC = [===[
--- spts-v9 module: 00-bootstrap - bootstrap gate, service handles, LocalPlayer wait
+-- Section: 00-bootstrap - bootstrap gate, service handles, LocalPlayer wait
 if not game:IsLoaded() then game.Loaded:Wait() end
 local TARGET_PLACE_ID = 2202352383
 local env = (type(getgenv) == "function" and getgenv()) or _G
@@ -35,7 +35,7 @@ pcall(function() Svc.VirtualInputManager = game:GetService("VirtualInputManager"
 local LocalPlayer = Svc.Players.LocalPlayer
 while not LocalPlayer do task.wait(0.05); LocalPlayer = Svc.Players.LocalPlayer end
 local loadStartTick = os.clock()
--- spts-v9 module: 01-constants - target place constants, stat/monster config, suffix tables
+-- Section: 01-constants - target place constants, stat/monster config, suffix tables
 local Const = {
  FLOAT_SPEED = 4320,
  FLIGHT_SPEED_MULT = 4,
@@ -134,12 +134,12 @@ local Const = {
     { key = "PPMoai", zoneIdx = 10, name = "Mind Moai", req = 2.9e22, safeReq = 2.9e22, reqMQ = 1, partName = "TrainingArea_10", fallbackPos = Vector3.new(-2643.3, 5576.8, -430.3) },
     { key = "PPGate", zoneIdx = 11, name = "Spirit Gate", req = 5.2e24, safeReq = 5.2e24, reqMQ = 1, partName = "TrainingArea_11", fallbackPos = Vector3.new(-2638.6, 5559.9, -506.8) },
     { key = "PPMoon", zoneIdx = 12, name = "Crescent Moon", req = 6.6e26, safeReq = 6.6e26, reqMQ = 1, partName = "TrainingArea_12", fallbackPos = Vector3.new(-2743.2, 5666.5, -533.4) },
-    { key = "PPStoneLotus", zoneIdx = 13, name = "Stone Lotus", req = 9.4e28, safeReq = 9.4e28, reqMQ = 1, partName = "TrainingArea_13", fallbackPos = Vector3.new(-1813.8, 5479.9, -683.2) },
-    { key = "PPFloatingLantern", zoneIdx = 14, name = "Floating Lantern", req = 6.3e31, safeReq = 6.3e31, reqMQ = 1, partName = "TrainingArea_14", fallbackPos = Vector3.new(-2369.2, 5519.9, -1258.8) },
-    { key = "PPQuietBell", zoneIdx = 15, name = "Quiet Bell", req = 3.5e34, safeReq = 3.5e34, reqMQ = 1, partName = "TrainingArea_15", fallbackPos = Vector3.new(-3145.4, 5559.9, -1065.6) },
-    { key = "PPSkyPine", zoneIdx = 16, name = "Sky Pine", req = 1.9e37, safeReq = 1.9e37, reqMQ = 1, partName = "TrainingArea_16", fallbackPos = Vector3.new(-3366.2, 5599.9, -296.8) },
-    { key = "PPOldTurtle", zoneIdx = 17, name = "Old Turtle", req = 7.2e39, safeReq = 7.2e39, reqMQ = 1, partName = "TrainingArea_17", fallbackPos = Vector3.new(-2810.8, 5634.9, 278.8) },
-    { key = "PPPinkTree", zoneIdx = 18, name = "Pink Tree", req = 4.7e42, safeReq = 4.7e42, reqMQ = 1, partName = "TrainingArea_18", fallbackPos = Vector3.new(-2034.6, 5689.9, 85.6) },
+    { key = "PPStoneLotus", zoneIdx = 13, name = "Stone Lotus", req = 9.4e28, safeReq = 9.4e28, reqMQ = 1, partName = "TrainingArea_13", fallbackPos = Vector3.new(-1812.0, 5473.2, -675.9) },
+    { key = "PPFloatingLantern", zoneIdx = 14, name = "Floating Lantern", req = 6.3e31, safeReq = 6.3e31, reqMQ = 1, partName = "TrainingArea_14", fallbackPos = Vector3.new(-2368.8, 5513.4, -1251.3) },
+    { key = "PPQuietBell", zoneIdx = 15, name = "Quiet Bell", req = 3.5e34, safeReq = 3.5e34, reqMQ = 1, partName = "TrainingArea_15", fallbackPos = Vector3.new(-3136.1, 5553.0, -1075.4) },
+    { key = "PPSkyPine", zoneIdx = 16, name = "Sky Pine", req = 1.9e37, safeReq = 1.9e37, reqMQ = 1, partName = "TrainingArea_16", fallbackPos = Vector3.new(-3366.2, 5593.2, -296.8) },
+    { key = "PPOldTurtle", zoneIdx = 17, name = "Old Turtle", req = 7.2e39, safeReq = 7.2e39, reqMQ = 1, partName = "TrainingArea_17", fallbackPos = Vector3.new(-2795.1, 5628.0, 294.5) },
+    { key = "PPPinkTree", zoneIdx = 18, name = "Pink Tree", req = 4.7e42, safeReq = 4.7e42, reqMQ = 1, partName = "TrainingArea_18", fallbackPos = Vector3.new(-2034.6, 5683.0, 85.6) },
    },
   },
   MS = { label = "Movement Speed", statNames = { "MovementSpeed", "MS" }, usesChain = false, usesWeights = true, zones = {}, },
@@ -278,7 +278,7 @@ local Const = {
  },
 }
 for idx = 2, #Const.SUFFIXES do Const.MULT_MAP[string.lower(Const.SUFFIXES[idx])] = 1000 ^ (idx - 1) end
--- spts-v9 module: 02-config-state - Cfg, State, UI/Conn/Fn tables and SPTS_Cleanup
+-- Section: 02-config-state - Cfg, State, UI/Conn/Fn tables and SPTS_Cleanup
 local Cfg = {
  trainEnabled = { BT = false, FS = false, PP = false, MS = false, JP = false },
  selectedArea = { BT = "AutoChain", FS = "AutoBest", PP = "AutoBest" },
@@ -296,6 +296,10 @@ local Cfg = {
  upgradeStats = { BT = true, FS = true, PP = true, MS = true, JP = true },
  autoUpgradePartial = false,
  autoUpgradePartialMinTokens = 50000,
+ autoUpgradePartialPct = 0,
+ autoUpgradePartialCooldown = 0,
+ upgradeMobMaxMult = 0,
+ upgradeTokenReserve = 0,
  autoHopEnabled = true,
  antiAfkEnabled = true,
  noclipEnabled = false,
@@ -328,6 +332,8 @@ local Cfg = {
  espMaxDist = 0,
  espRadarMode = "Threat",
  espStyle = "Compact",
+ threatAction = "Off",
+ guardianAlerts = false,
  webhookUrl = "",
  webhookInterval = 60,
  remoteCmdEnabled = false,
@@ -366,6 +372,9 @@ local State = {
  activeChainTier = 0,
  activeChainLabel = "None",
  lastChainTick = 0,
+ lastChainReequipTick = 0,
+ chainMismatchCount = 0,
+ lastRespawnTick = 0,
  weightsEquipped = false,
  activeWeightTier = 0,
  activeWeightLabel = "None",
@@ -401,6 +410,12 @@ local State = {
  espEntries = {},
  espMetaCache = {},
  espPlayerMemory = {},
+ lbPages = {},
+ lbAskedAt = {},
+ lbLastReqTick = 0,
+ lbPage1Cache = {},
+ lbPage1Tick = 0,
+ lbByName = {},
  lastMsTick = 0,
  lastJfTick = 0,
  lastFsTick = 0,
@@ -444,6 +459,10 @@ local State = {
  groundStuckDist = nil,
  groundFloatRecoverUntil = 0,
  lastUpgradeTick = 0,
+ lastPartialUpgradeTick = 0,
+ activeTrainStat = nil,
+ lastActiveTrainStat = nil,
+ lastUpgradeProgressText = "",
  upgradeMigrationPaused = false,
  lastTrackTick = 0,
  lastWebhookTick = os.clock(),
@@ -490,6 +509,13 @@ local State = {
  cpdRef = nil,
  lastStatsText = "",
  lastGuardianText = "",
+ lastGuardianAlertText = nil,
+ lastThreatAlertTick = 0,
+ lastThreatHopTick = 0,
+ eventInfoCache = nil,
+ eventInfoTick = 0,
+ dynamicContentNotice = nil,
+ dynamicContentNotifiedSig = nil,
  lastShardInfoText = "",
  lastGroundSnapPos = nil,
  lastGroundSnapResult = nil,
@@ -661,7 +687,7 @@ env.SPTS_Cleanup = function(keepReexec)
   Fn.try("cleanup", function() State.localZonePad:Destroy() end)
  end
 end
--- spts-v9 module: 03-core-utils - file/config helpers, re-exec payload, number formatting and parsing
+-- Section: 03-core-utils - file/config helpers, re-exec payload, number formatting and parsing
 function Fn.setStatus(txt)
  if UI.statusLabel and UI.statusLabel.Parent and UI.statusLabel.Text ~= txt then
   UI.statusLabel.Text = txt
@@ -823,7 +849,7 @@ function Fn.migrateUpgradeConfig(data, defaultStats)
  end
  local autoOn = (type(data) == "table" and data.autoUpgradeEnabled == true)
  local mode = "SmartAuto"
- local validUpgrade = { SmartAuto = true, BT = true, FS = true, PP = true, MS = true, JP = true }
+ local validUpgrade = { SmartAuto = true, ActiveStat = true, BT = true, FS = true, PP = true, MS = true, JP = true }
  if type(data) == "table" and type(data.upgradeMode) == "string" and validUpgrade[data.upgradeMode] then
   mode = data.upgradeMode
  end
@@ -909,12 +935,15 @@ function Fn.loadConfig()
   "autoBasicQuests", "autoDailyQuests", "autoWeeklyQuests", "dwSkipHard", "autoEquipChain", "autoEquipWeights", "autoEquipFistWeights", "autoNextArea", "autoEquipBest", "autoUpgradeEnabled", "autoUpgradePartial", "autoHopEnabled",
   "antiAfkEnabled", "noclipEnabled", "lowGfxEnabled", "autoRejoinEnabled", "keepOnTeleport", "monsterFarmEnabled",
   "monsterReqCheck", "monsterSpecialSkills", "rangedSphereEnabled", "rangedSphereSideTrain", "autoClaimEnabled", "legitMainQuestClaim", "autoCraftShards",
-  "espEnabled", "espOutline", "espInfo", "espTracers", "espInvisOnly", "remoteCmdEnabled",
+  "espEnabled", "espOutline", "espInfo", "espTracers", "espInvisOnly", "guardianAlerts", "remoteCmdEnabled",
  }) do
   if data[k] ~= nil then Cfg[k] = data[k] == true end
  end
- for _, k in ipairs({ "restTrainStat", "upgradeMode", "selectedMonster", "monsterAttackMode", "rangedSphereTarget", "shardPackTier", "shardBatchKey", "shardTargetItem", "reexecUrl", }) do
+ for _, k in ipairs({ "restTrainStat", "upgradeMode", "selectedMonster", "monsterAttackMode", "rangedSphereTarget", "shardPackTier", "shardBatchKey", "shardTargetItem", "threatAction", "reexecUrl", }) do
   if type(data[k]) == "string" then Cfg[k] = data[k] end
+ end
+ if Cfg.threatAction ~= "Off" and Cfg.threatAction ~= "Alert" and Cfg.threatAction ~= "HopMod" and Cfg.threatAction ~= "HopModLethal" then
+  Cfg.threatAction = "Off"
  end
  if Cfg.selectedMonster == "All" then
   Cfg.selectedMonster = "AutoBest"
@@ -954,13 +983,25 @@ function Fn.loadConfig()
  if tonumber(data.autoUpgradePartialMinTokens) then
   Cfg.autoUpgradePartialMinTokens = math.clamp(math.floor(tonumber(data.autoUpgradePartialMinTokens) + 0.5), 1000, 100000000)
  end
+ if tonumber(data.autoUpgradePartialPct) then
+  Cfg.autoUpgradePartialPct = math.clamp(math.floor(tonumber(data.autoUpgradePartialPct) + 0.5), 0, 50)
+ end
+ if tonumber(data.autoUpgradePartialCooldown) then
+  Cfg.autoUpgradePartialCooldown = math.clamp(math.floor(tonumber(data.autoUpgradePartialCooldown) + 0.5), 0, 3600)
+ end
+ if tonumber(data.upgradeMobMaxMult) then
+  Cfg.upgradeMobMaxMult = math.max(0, math.floor(tonumber(data.upgradeMobMaxMult) + 0.5))
+ end
+ if tonumber(data.upgradeTokenReserve) then
+  Cfg.upgradeTokenReserve = math.clamp(math.floor(tonumber(data.upgradeTokenReserve) + 0.5), 0, 1e12)
+ end
  if type(data.menuKeyName) == "string" and data.menuKeyName ~= "Unknown" then
   local okKc, kc = Fn.try("core-utils", function() return Enum.KeyCode[data.menuKeyName] end)
   if okKc and typeof(kc) == "EnumItem" then Cfg.menuKeyName = data.menuKeyName end
  end
  local validRest = { None = true, FS = true, PP = true, MS = true, JP = true }
  if not validRest[Cfg.restTrainStat] then Cfg.restTrainStat = "None" end
- local validUpgrade = { SmartAuto = true, BT = true, FS = true, PP = true, MS = true, JP = true }
+ local validUpgrade = { SmartAuto = true, ActiveStat = true, BT = true, FS = true, PP = true, MS = true, JP = true }
  if not validUpgrade[Cfg.upgradeMode] then Cfg.upgradeMode = "SmartAuto" end
  local upStats, upEnabled, upPaused = Fn.migrateUpgradeConfig(data, Cfg.upgradeStats)
  Cfg.upgradeStats = upStats
@@ -1219,7 +1260,7 @@ function Fn.nextJitteredDelay(baseSecs, pct)
  State.jitterSeq = (State.jitterSeq or 0) + 1
  return Fn.jitterInterval(baseSecs, pct, State.jitterSeed + State.jitterSeq)
 end
--- spts-v9 module: 04-client-data - client data, location scans and stat accessors
+-- Section: 04-client-data - client data, location scans and stat accessors
 function Fn.snapToGround(pos)
  if typeof(pos) ~= "Vector3" then return pos end
  local now = os.clock()
@@ -1353,8 +1394,144 @@ function Fn.getEventHub()
  end
  return nil
 end
+function Fn.scorePpSpotCandidate(skyClear, topMargin, distFromCenter)
+ local skyBonus = (skyClear == true) and 100 or 0
+ local tm = math.min(math.max(0, tonumber(topMargin) or 0), 15)
+ local dc = math.max(0, tonumber(distFromCenter) or 0)
+ return skyBonus + tm * 5 - dc * 0.35
+end
+function Fn.buildDynamicZoneEntry(statKey, idx, rawEntry, partName, pos)
+ local re = type(rawEntry) == "table" and rawEntry or {}
+ local req = type(re.Req) == "table" and re.Req or {}
+ local reqVal, safeReqVal, reqMqVal = 0, 0, nil
+ if statKey == "BT" then
+  reqVal = (tonumber(re.Damage) and (tonumber(re.Damage) * 2)) or 0
+  safeReqVal = reqVal * 4
+ elseif statKey == "PP" then
+  reqVal = tonumber(req.PsychicPower) or 0
+  safeReqVal = reqVal
+  reqMqVal = tonumber(req.MainQuest) or 1
+ elseif statKey == "FS" then
+  reqVal = tonumber(req.FistStrength) or 0
+  safeReqVal = reqVal
+  reqMqVal = tonumber(req.MainQuest) or 10
+ end
+ local nm = (type(re.name) == "string" and re.name ~= "") and re.name or (tostring(statKey) .. " Zone " .. tostring(idx))
+ return {
+  key = tostring(statKey) .. "_Dyn" .. tostring(idx),
+  zoneIdx = idx,
+  name = nm,
+  req = reqVal,
+  safeReq = safeReqVal,
+  reqMQ = reqMqVal,
+  partName = partName,
+  fallbackPos = pos,
+  dynamic = true,
+ }
+end
+function Fn.diffNewGameContent(liveCounts, baseCounts)
+ local lc = type(liveCounts) == "table" and liveCounts or {}
+ local bc = type(baseCounts) == "table" and baseCounts or { btZones = 8, btChains = 11, ppZones = 18, fsZones = 6, fsWeights = 21, monsters = 10, ranks = 22 }
+ local parts = {}
+ local specs = {
+  { "btZones", "BT zones" },
+  { "btChains", "BT chains" },
+  { "ppZones", "PP zones" },
+  { "fsZones", "FS zones" },
+  { "fsWeights", "FS weights" },
+  { "monsters", "monsters" },
+  { "ranks", "ranks" },
+ }
+ for _, sp in ipairs(specs) do
+  local d = (tonumber(lc[sp[1]]) or 0) - (tonumber(bc[sp[1]]) or 0)
+  if d > 0 then table.insert(parts, ("+%d %s"):format(math.floor(d), sp[2])) end
+ end
+ return (#parts > 0) and table.concat(parts, " · ") or nil
+end
+function Fn.syncDynamicGameMetadata()
+ local cds = Fn.getCDS()
+ local addedZones = {}
+ local addedMonsters = false
+ if type(cds) == "table" then
+  local trainKeys = { BT = "BT_Training", PP = "PP_Training", FS = "FS_Training" }
+  for sk, cdsKey in pairs(trainKeys) do
+   local tbl = cds[cdsKey]
+   local cfg = Const.STAT_CONFIGS[sk]
+   if type(tbl) == "table" and cfg and type(cfg.zones) == "table" and #tbl > #cfg.zones then
+    for idx = #cfg.zones + 1, #tbl do
+     local entry = asTable(tbl[idx])
+     if entry then
+      local bip = type(entry.Req) == "table" and entry.Req.BeInPart or nil
+      local pName = (typeof(bip) == "Instance") and bip.Name or nil
+      local pPos = (typeof(bip) == "Instance" and bip:IsA("BasePart")) and bip.Position or nil
+      table.insert(cfg.zones, Fn.buildDynamicZoneEntry(sk, idx, entry, pName, pPos))
+      addedZones[sk] = true
+     end
+    end
+   end
+  end
+ end
+ local ms = Svc.Workspace:FindFirstChild("MonsterSpawns")
+ if ms then
+  local knownIds = {}
+  for _, m in ipairs(Const.MONSTER_LIST) do knownIds[m.id] = true end
+  for _, child in ipairs(ms:GetChildren()) do
+   local id = tonumber(child.Name)
+   if id and id > 10 and id < 100 and not knownIds[id] then
+    knownIds[id] = true
+    local nm = tostring(child:GetAttribute("MonsterName") or child:GetAttribute("Name") or ("Monster " .. tostring(id)))
+    local area = tostring(child:GetAttribute("Area") or "New Area")
+    local btR = tonumber(child:GetAttribute("BTReq")) or 0
+    local fsR = tonumber(child:GetAttribute("FSReq")) or 0
+    local ppR = tonumber(child:GetAttribute("PPReq")) or 0
+    local pos = child:IsA("BasePart") and child.Position or (child:IsA("Model") and child:GetPivot().Position or nil)
+    table.insert(Const.MONSTER_LIST, {
+     id = id, key = "M" .. tostring(id), name = nm, area = area, fallbackPos = pos,
+     btReq = btR, fsReq = fsR, ppReq = ppR, tpReq = btR + fsR + ppR, dynamic = true,
+    })
+    addedMonsters = true
+   end
+  end
+ end
+ local nonEventMonsters = 0
+ for _, m in ipairs(Const.MONSTER_LIST) do
+  if not m.eventOnly then nonEventMonsters = nonEventMonsters + 1 end
+ end
+ local crc = Fn.getCRCMod()
+ local ri = crc and crc.DataStorage and crc.DataStorage.Rank_INFO
+ local diffStr = Fn.diffNewGameContent({
+  btZones = (type(cds) == "table" and type(cds.BT_Training) == "table") and #cds.BT_Training or #Const.STAT_CONFIGS.BT.zones,
+  btChains = (type(cds) == "table" and type(cds.BT_Weight) == "table") and #cds.BT_Weight or #Const.CHAIN_TIERS,
+  ppZones = (type(cds) == "table" and type(cds.PP_Training) == "table") and #cds.PP_Training or #Const.STAT_CONFIGS.PP.zones,
+  fsZones = (type(cds) == "table" and type(cds.FS_Training) == "table") and #cds.FS_Training or #Const.STAT_CONFIGS.FS.zones,
+  fsWeights = (type(cds) == "table" and type(cds.FS_Weight) == "table") and #cds.FS_Weight or #Const.FS_WEIGHT_TIERS,
+  monsters = nonEventMonsters,
+  ranks = (type(ri) == "table") and #ri or #Const.RANK_TP_REQS,
+ }, nil)
+ State.dynamicContentNotice = diffStr
+ if diffStr and State.dynamicContentNotifiedSig ~= diffStr then
+  State.dynamicContentNotifiedSig = diffStr
+  if Fn.notifyUi then Fn.notifyUi("New SPTS Content Auto-Loaded", diffStr, 6, "sparkles") end
+ end
+ if UI.areaDropdowns and Fn.buildZoneDropdownSpec then
+  for sk in pairs(addedZones) do
+   local dd = UI.areaDropdowns[sk]
+   if dd and type(dd.Refresh) == "function" then
+    local spec = Fn.buildZoneDropdownSpec(sk)
+    UI.optionMaps.zones[sk] = spec
+    Fn.try("client-data", function() dd:Refresh(spec.options) end)
+   end
+  end
+ end
+ if addedMonsters and UI.monsterDropdown and type(UI.monsterDropdown.Refresh) == "function" and Fn.buildMonsterDropdownSpec then
+  local mSpec = Fn.buildMonsterDropdownSpec()
+  UI.optionMaps.monsters = mSpec
+  Fn.try("client-data", function() UI.monsterDropdown:Refresh(mSpec.options) end)
+ end
+end
 function Fn.scanAllLocations()
  State.lastLocationScanTick = os.clock()
+ Fn.syncDynamicGameMetadata()
  local liveComplete = true
  State.discoveredZones = State.discoveredZones or { BT = {}, FS = {}, PP = {}, MS = {}, JP = {} }
  State.discoveredZoneParts = State.discoveredZoneParts or { BT = {}, FS = {}, PP = {}, MS = {}, JP = {} }
@@ -1387,6 +1564,42 @@ function Fn.scanAllLocations()
    if orbHit and orbHit.Instance and orbHit.Instance.CanCollide then
     return Vector3.new(center.X, math.min(maxY - 1.5, orbHit.Position.Y + 3.0), center.Z), false
    end
+   return center, true
+  end
+  if statKey == "PP" then
+   local marginXZ = math.min(3.0, math.min(half.X, half.Z) * 0.25)
+   local minTopM = math.min(5.0, half.Y * 0.45)
+   local stepX = math.max(3.5, (part.Size.X - marginXZ * 2) / 8)
+   local stepZ = math.max(3.5, (part.Size.Z - marginXZ * 2) / 8)
+   local bestPos, bestScore = nil, -1e9
+   for lx = -(half.X - marginXZ), (half.X - marginXZ), stepX do
+    for lz = -(half.Z - marginXZ), (half.Z - marginXZ), stepZ do
+     local wpTop = part.CFrame:PointToWorldSpace(Vector3.new(lx, half.Y - 0.5, lz))
+     local hit = Svc.Workspace:Raycast(wpTop, Vector3.new(0, -(part.Size.Y + 6), 0), rayParams)
+     if hit and hit.Instance and hit.Instance.CanCollide and hit.Normal.Y >= 0.85 then
+      local standPos = Vector3.new(hit.Position.X, hit.Position.Y + 3.0, hit.Position.Z)
+      local loc = part.CFrame:PointToObjectSpace(standPos)
+      local topM = half.Y - loc.Y
+      if math.abs(loc.X) <= (half.X - 1.5) and math.abs(loc.Z) <= (half.Z - 1.5)
+       and loc.Y >= (-half.Y + 0.5) and topM >= minTopM then
+       local torso = standPos + Vector3.new(0, 1.0, 0)
+       local cramped = false
+       for _, dir in ipairs({ Vector3.new(2.2, 0, 0), Vector3.new(-2.2, 0, 0), Vector3.new(0, 0, 2.2), Vector3.new(0, 0, -2.2) }) do
+        if Svc.Workspace:Raycast(torso, dir, rayParams) then cramped = true; break end
+       end
+       if not cramped then
+        local skyClear = Svc.Workspace:Raycast(standPos + Vector3.new(0, 1.5, 0), Vector3.new(0, 40, 0), rayParams) == nil
+        local sc = Fn.scorePpSpotCandidate(skyClear, topM, math.sqrt(lx * lx + lz * lz))
+        if sc > bestScore then
+         bestScore = sc
+         bestPos = standPos
+        end
+       end
+      end
+     end
+    end
+   end
+   if bestPos then return bestPos, false end
    return center, true
   end
   local function rayFloor(x, z, startY)
@@ -1559,7 +1772,7 @@ function Fn.getScreenGui()
  local pGui = LocalPlayer and LocalPlayer:FindFirstChild("PlayerGui")
  return pGui and pGui:FindFirstChild("ScreenGui")
 end
--- spts-v9 module: 05-ui-primitives - GUI constructors, remote helpers, gain tracking, upgrade helpers
+-- Section: 05-ui-primitives - GUI constructors, remote helpers, gain tracking, upgrade helpers
 function Fn.mk(cls, props, parent, radius, strokeCol)
  local inst = Instance.new(cls)
  if type(props) == "table" then
@@ -1648,6 +1861,14 @@ function Fn.stopAllAutomation()
  if Fn.cancelGoTo then Fn.cancelGoTo() end
  State.resting = false
  State.retreatReason = nil
+ State.retreatLiftY = nil
+ State.retreatCooldownUntil = 0
+ State.lastActiveTrainStat = nil
+ State.lastZoneName = nil
+ State.zoneArrivalTick = 0
+ State.btInZoneTick = 0
+ State.btCurrentPick = nil
+ State.hpSamples = {}
  State.activeFistWeight = 0
  Fn.stopMeditation(true)
  Fn.stopSoulAttack(true)
@@ -1872,6 +2093,139 @@ function Fn.parseGuardianUiText(guardedByVis, guardedByTxt, guardBtnVis, guardBt
   table.insert(parts, bTxt)
  end
  return (#parts > 0) and table.concat(parts, " · ") or nil
+end
+function Fn.detectActiveEventFromMeta(eventBuyMulti, hasEventBoss, hasEventNpc, tokenRateText)
+ local bm = tonumber(eventBuyMulti) or 1
+ local txtMulti = (type(tokenRateText) == "string") and tonumber(string.match(tokenRateText, "x(%d+)")) or nil
+ local effMulti = math.max(bm, txtMulti or 1)
+ local active = (effMulti > 1) or (hasEventBoss == true) or (hasEventNpc == true)
+ if not active then return { active = false, multi = 1, label = nil } end
+ local lbl = (effMulti > 1) and ("x" .. tostring(math.floor(effMulti)) .. " Event Active") or "Event Active"
+ return { active = true, multi = effMulti, label = lbl }
+end
+function Fn.getActiveEventInfo(forceRefresh)
+ local now = os.clock()
+ if not forceRefresh and type(State.eventInfoCache) == "table" and (now - (State.eventInfoTick or 0)) < 15.0 then
+  return State.eventInfoCache
+ end
+ local bm = 1
+ Fn.try("ui-primitives", function()
+  local v = Svc.ReplicatedStorage:GetAttribute("EventBuyMulti")
+  if tonumber(v) then bm = tonumber(v) end
+ end)
+ local ms = Svc.Workspace:FindFirstChild("MonsterSpawns")
+ local hasBoss = (ms ~= nil) and (ms:FindFirstChild("101") ~= nil)
+ local specNpc = Svc.Workspace:FindFirstChild("SpecialNpcs")
+ local hasNpc = false
+ if specNpc then
+  for _, sp in ipairs(Const.SPECIAL_LOCATIONS) do
+   if sp.optional == true and specNpc:FindFirstChild(sp.key) ~= nil then
+    hasNpc = true
+    break
+   end
+  end
+ end
+ local rateTxt = (Fn.getTokenRateText and Fn.getTokenRateText()) or nil
+ local info = Fn.detectActiveEventFromMeta(bm, hasBoss, hasNpc, rateTxt)
+ State.eventInfoCache = info
+ State.eventInfoTick = now
+ return info
+end
+function Fn.parseGuardianNames(guardedByTxt)
+ if type(guardedByTxt) ~= "string" then return {} end
+ local body = string.match(guardedByTxt, "^%s*[Gg]uarded%s+[Bb]y%s*:?%s*(.+)$")
+ if not body or body == "" then return {} end
+ local names = {}
+ for tok in string.gmatch(body, "[^,]+") do
+  local nm = string.match(tok, "^%s*(.-)%s*$") or ""
+  if nm ~= "" then table.insert(names, nm) end
+ end
+ return names
+end
+function Fn.dismissGuardians()
+ local sg = Fn.getScreenGui()
+ if not sg then return false, "ScreenGui unavailable" end
+ local dismissed = 0
+ local gb = sg:FindFirstChild("GuardedBy_Txt")
+ if gb and gb:IsA("GuiObject") and gb.Visible == true and gb:IsA("TextLabel") then
+  local names = Fn.parseGuardianNames(gb.Text)
+  if #names > 0 then
+   local players = Svc.Players:GetPlayers()
+   for _, nm in ipairs(names) do
+    local nl = string.lower(nm)
+    for _, plr in ipairs(players) do
+     if plr ~= LocalPlayer and (string.lower(plr.DisplayName) == nl or string.lower(plr.Name) == nl) then
+      if Fn.fireRemote({ "Guardian_Request", { "Dismiss", plr } }) then
+       dismissed = dismissed + 1
+      end
+      break
+     end
+    end
+   end
+  end
+ end
+ local btn = sg:FindFirstChild("Guardian_Btn")
+ if btn and btn:IsA("GuiObject") and btn.Visible == true and (btn:IsA("TextButton") or btn:IsA("TextLabel")) then
+  local bt = string.lower(string.match(btn.Text or "", "^%s*(.-)%s*$") or "")
+  if bt ~= "" and bt ~= "guard" then
+   if Fn.fireRemote({ "Guardian_Request" }) then
+    dismissed = dismissed + 1
+   end
+  end
+ end
+ if dismissed > 0 then
+  return true, ("Sent %d guardian dismiss/stop request(s)."):format(dismissed)
+ end
+ return false, "No active guardian to dismiss."
+end
+function Fn.formatNextRankSummary(rank, nextNick, curTp, reqTp, tpPerHr, aliveMins, reqAliveMins)
+ local r = tonumber(rank) or 0
+ local rTp = tonumber(reqTp)
+ local rAl = tonumber(reqAliveMins)
+ if (not rTp or rTp <= 0) and (not rAl or rAl <= 0) then
+  return ("Rank %d (Max)"):format(math.floor(r))
+ end
+ local tpPart = "TP Ready"
+ if rTp and rTp > 0 then
+  local cTp = tonumber(curTp) or 0
+  if cTp < rTp then
+   local pct = math.min(99.9, (cTp / rTp) * 100)
+   local rate = tonumber(tpPerHr) or 0
+   if rate > 0 then
+    local etaMins = ((rTp - cTp) / rate) * 60
+    tpPart = ("TP %.1f%% (~%s)"):format(pct, Fn.formatDurationMins(etaMins))
+   else
+    tpPart = ("TP %.1f%%"):format(pct)
+   end
+  end
+ end
+ local alivePart = "Alive Ready"
+ if rAl and rAl > 0 then
+  local rem = math.max(0, rAl - (tonumber(aliveMins) or 0))
+  if rem > 0 then
+   alivePart = "Alive " .. Fn.formatDurationMins(rem)
+  end
+ end
+ local lbl = (type(nextNick) == "string" and nextNick ~= "") and nextNick or ("R" .. tostring(math.floor(r) + 1))
+ return ("Next Rank (%s): %s · %s"):format(lbl, tpPart, alivePart)
+end
+function Fn.getNextRankSummary()
+ local alive = Fn.getAliveTimeInfo and Fn.getAliveTimeInfo() or nil
+ if type(alive) ~= "table" then return nil end
+ local r = tonumber(alive.rank) or 0
+ local crc = Fn.getCRCMod()
+ local ri = crc and crc.DataStorage and crc.DataStorage.Rank_INFO
+ local curEntry = (type(ri) == "table" and type(ri[r]) == "table") and ri[r] or nil
+ local nextEntry = (type(ri) == "table" and type(ri[r + 1]) == "table") and ri[r + 1] or nil
+ local reqTp = (curEntry and type(curEntry.NextRankReq) == "table" and tonumber(curEntry.NextRankReq.TotalPower)) or Const.RANK_TP_REQS[r]
+ local nextNick = (nextEntry and type(nextEntry.Nickname) == "string" and nextEntry.Nickname ~= "") and nextEntry.Nickname or nil
+ local curTp, tpPerHr = 0, 0
+ for _, sk in ipairs(Const.STAT_KEYS) do
+  curTp = curTp + (Fn.getStatValue(sk) or 0)
+  local gt = State.gainTracks and State.gainTracks[sk]
+  if gt and tonumber(gt.ratePerHr) and gt.ratePerHr > 0 then tpPerHr = tpPerHr + gt.ratePerHr end
+ end
+ return Fn.formatNextRankSummary(r, nextNick, curTp, reqTp, tpPerHr, alive.aliveMins, alive.reqMins)
 end
 function Fn.getGuardianStatusText()
  local sg = Fn.getScreenGui()
@@ -2260,13 +2614,113 @@ function Fn.formatCheckedUpgradeStats(upgradeStats)
  if #list == 0 then return "None" end
  return table.concat(list, "/")
 end
-function Fn.formatUpgradeSummary(autoEnabled, upgradeMode, upgradeStats, migrationPaused, partialEnabled, partialMinTokens)
+function Fn.parseTokenRateNumber(rawTxt)
+ if type(rawTxt) ~= "string" or rawTxt == "" then return nil end
+ local plain = string.gsub(rawTxt, "<[^>]+>", "")
+ local amt = string.match(plain, "([%+%-]?[%d,%.]+[A-Za-z]*)%s+every%s+minute")
+ if not amt or amt == "" then return nil end
+ local val = Fn.parseStatText(amt)
+ if val and val > 0 then return val end
+ return nil
+end
+function Fn.getTokenRatePerMin()
+ local out = nil
+ Fn.try("upgrade", function()
+  local sg = Fn.getScreenGui()
+  local btn = sg and sg:FindFirstChild("CurrentGemImgBtn")
+  local info = btn and btn:FindFirstChild("InfoTxt")
+  if info and info:IsA("TextLabel") and type(info.Text) == "string" then
+   out = Fn.parseTokenRateNumber(info.Text)
+  end
+ end)
+ if out and out > 0 then return out end
+ local cpd = Fn.getClientData()
+ local earned = type(cpd) == "table" and tonumber(cpd.TokenEarned) or nil
+ if earned and earned > 0 then return earned end
+ return nil
+end
+function Fn.resolveActiveTrainingStat(activeHint, trainEnabled, upgradeStats, mobMaxMult, mults, prices)
+ local enabled = type(upgradeStats) == "table" and upgradeStats or {}
+ local tEn = type(trainEnabled) == "table" and trainEnabled or {}
+ local m = type(mults) == "table" and mults or {}
+ local p = type(prices) == "table" and prices or {}
+ local mobCap = math.max(0, tonumber(mobMaxMult) or 0)
+ local function canPick(k)
+  if not k or not Const.UPGRADE_INFO[k] then return false end
+  if enabled[k] ~= true then return false end
+  local pr = tonumber(p[k])
+  if not pr or pr <= 0 or pr >= math.huge then return false end
+  if (k == "MS" or k == "JP") and mobCap > 0 and (tonumber(m[k]) or 1) >= mobCap then return false end
+  return true
+ end
+ if type(activeHint) == "string" and canPick(activeHint) then
+  return activeHint
+ end
+ for _, k in ipairs({ "PP", "BT", "FS", "MS", "JP" }) do
+  if tEn[k] == true and canPick(k) then
+   return k
+  end
+ end
+ return nil
+end
+function Fn.formatUpgradeProgressLine(statKey, st, tokens, tokensPerMin, reserve)
+ if type(statKey) ~= "string" or type(st) ~= "table" then return nil end
+ local rem = tonumber(st.remaining)
+ if not rem or rem <= 0 or rem >= math.huge then return nil end
+ local res = math.max(0, tonumber(reserve) or 0)
+ local tok = math.max(0, tonumber(tokens) or 0)
+ local stillNeed = math.max(0, (rem + res) - tok)
+ local curTag = Fn.formatStatMultiTagFromState(st)
+ local nxtVal = tonumber(st.nextMulti) or 0
+ local nxtTag = (nxtVal > 0) and Fn.formatStatMultiTagFromState({ effective = nxtVal, isPartial = false, pct = 0 }) or "?"
+ local full = tonumber(st.fullPrice)
+ local leftPart = (st.isPartial == true and full and full > 0) and ("%s/%s left"):format(Fn.formatNum(rem), Fn.formatNum(full)) or ("%s tier"):format(Fn.formatNum(rem))
+ local function fmtEta(mins)
+  if mins < 1 then return "<1m" end
+  if mins < 60 then return ("%dm"):format(math.ceil(mins)) end
+  if mins < 1440 then return ("%dh %dm"):format(math.floor(mins / 60), math.floor(mins % 60)) end
+  return ("%dd %dh"):format(math.floor(mins / 1440), math.floor((mins % 1440) / 60))
+ end
+ local etaPart
+ if stillNeed <= 0 then
+  etaPart = "Ready!"
+ elseif (tonumber(tokensPerMin) or 0) > 0 then
+  etaPart = "ETA ~" .. fmtEta(stillNeed / tonumber(tokensPerMin))
+ else
+  etaPart = "Need " .. Fn.formatNum(stillNeed)
+ end
+ return ("Next: %s %s -> %s · %s · %s"):format(statKey, curTag, nxtTag, leftPart, etaPart)
+end
+function Fn.formatUpgradeSummary(autoEnabled, upgradeMode, upgradeStats, migrationPaused, partialEnabled, partialMinTokens, partialPct, partialCooldown, mobMaxMult, tokenReserve)
  local mode = (type(upgradeMode) == "string" and upgradeMode ~= "") and upgradeMode or "SmartAuto"
  local statsTag = Fn.formatCheckedUpgradeStats(upgradeStats)
  if autoEnabled == true then
-  local base = (mode == "SmartAuto") and ("ON · SmartAuto (%s)"):format(statsTag) or ("ON · %s"):format(mode)
+  local base
+  if mode == "SmartAuto" then
+   base = ("ON · SmartAuto (%s)"):format(statsTag)
+  elseif mode == "ActiveStat" then
+   base = ("ON · ActiveStat (%s)"):format(statsTag)
+  else
+   base = ("ON · %s"):format(mode)
+  end
+  local mobCap = math.max(0, math.floor(tonumber(mobMaxMult) or 0))
+  if mobCap > 0 then
+   base = base .. (" · MS/JP<=x%d"):format(mobCap)
+  end
+  local res = math.max(0, tonumber(tokenReserve) or 0)
+  if res > 0 then
+   base = base .. (" · Res %s"):format(Fn.formatNum(res))
+  end
   if partialEnabled == true then
-   base = base .. (" · Partial >=%s"):format(Fn.formatNum(tonumber(partialMinTokens) or 50000))
+   if res > 0 then
+    base = base .. " · Partial paused (Reserve)"
+   else
+    local pct = math.max(0, math.floor(tonumber(partialPct) or 0))
+    local threshTag = (pct > 0) and ("%d%%"):format(pct) or Fn.formatNum(tonumber(partialMinTokens) or 50000)
+    local cd = math.max(0, math.floor(tonumber(partialCooldown) or 0))
+    local cdTag = (cd > 0) and ("/%dm"):format(math.max(1, math.floor(cd / 60))) or ""
+    base = base .. (" · Partial >=%s%s"):format(threshTag, cdTag)
+   end
   end
   return base
  end
@@ -2275,20 +2729,28 @@ function Fn.formatUpgradeSummary(autoEnabled, upgradeMode, upgradeStats, migrati
  end
  return nil
 end
-function Fn.pickUpgradeStatFromData(upgradeStats, deficits, hasMonsterQuest, mults, prices)
+function Fn.pickUpgradeStatFromData(upgradeStats, deficits, hasMonsterQuest, mults, prices, mobMaxMult)
  local enabled = type(upgradeStats) == "table" and upgradeStats or {}
  local m = type(mults) == "table" and mults or {}
  local p = type(prices) == "table" and prices or {}
+ local mobCap = math.max(0, tonumber(mobMaxMult) or 0)
+ local function notCapped(k)
+  if (k == "MS" or k == "JP") and mobCap > 0 then
+   return (tonumber(m[k]) or 1) < mobCap
+  end
+  return true
+ end
  local anyPriced = false
  for _, k in ipairs(Const.STAT_KEYS) do
   local pr = tonumber(p[k])
-  if enabled[k] == true and pr and pr > 0 and pr < math.huge then
+  if enabled[k] == true and notCapped(k) and pr and pr > 0 and pr < math.huge then
    anyPriced = true
    break
   end
  end
  local function isEligible(k)
   if enabled[k] ~= true then return false end
+  if not notCapped(k) then return false end
   if not anyPriced then return true end
   local pr = tonumber(p[k])
   return pr ~= nil and pr > 0 and pr < math.huge
@@ -2309,7 +2771,7 @@ function Fn.pickUpgradeStatFromData(upgradeStats, deficits, hasMonsterQuest, mul
    if mv < minMobMult then minMobMult = mv end
   end
  end
- if #corePool == 0 and #mobPool == 0 then return nil, "No stats checked" end
+ if #corePool == 0 and #mobPool == 0 then return nil, (mobCap > 0 and "No uncapped stats checked" or "No stats checked") end
  local isCore = { BT = true, FS = true, PP = true }
  local function isOverSkewed(k)
   local mv = math.max(1, tonumber(m[k]) or 1)
@@ -2379,14 +2841,28 @@ function Fn.pickUpgradeStatFromData(upgradeStats, deficits, hasMonsterQuest, mul
  local pick = pickBestFrom(finalPool, nil)
  return pick, "Balanced:" .. pick
 end
-function Fn.evaluateAutoUpgradeAction(tokens, remaining, partialEnabled, partialMinTokens)
+function Fn.evaluateAutoUpgradeAction(tokens, remaining, partialEnabled, partialMinTokens, fullPrice, partialPct, partialCooldown, elapsedSincePartial, tokenReserve)
  local rem = tonumber(remaining)
  if not rem or rem <= 0 or rem >= math.huge then return false, "price_unknown", nil end
  local tok = tonumber(tokens)
  if tok == nil or tok < 0 then return false, "tokens_unknown", nil end
- if tok >= rem then return true, "full", rem end
+ local reserve = math.max(0, tonumber(tokenReserve) or 0)
+ if tok >= (rem + reserve) then return true, "full", rem end
+ if reserve > 0 then return false, "wait_reserve", rem + reserve end
  if partialEnabled == true then
-  local minBatch = math.max(1, math.floor(tonumber(partialMinTokens) or 50000))
+  local pct = math.max(0, tonumber(partialPct) or 0)
+  local full = tonumber(fullPrice) or rem
+  local minBatch
+  if pct > 0 and full > 0 and full < math.huge then
+   minBatch = math.max(1, math.floor(full * (pct / 100) + 0.5))
+  else
+   minBatch = math.max(1, math.floor(tonumber(partialMinTokens) or 50000))
+  end
+  local cd = math.max(0, tonumber(partialCooldown) or 0)
+  local elapsed = tonumber(elapsedSincePartial)
+  if cd > 0 and elapsed ~= nil and elapsed < cd then
+   return false, "wait_partial_cd", math.ceil(cd - elapsed)
+  end
   local payAmt = math.floor(tok)
   if payAmt >= minBatch then return true, "partial", payAmt end
   return false, "wait_partial", minBatch
@@ -2394,22 +2870,39 @@ function Fn.evaluateAutoUpgradeAction(tokens, remaining, partialEnabled, partial
  return false, "wait_full", rem
 end
 function Fn.pickNextUpgradeStat()
- local deficits = Fn.scanMainQuestDeficits()
  local mults, prices = {}, {}
  for _, k in ipairs(Const.STAT_KEYS) do
   local st = Fn.getStatMultiState(k)
   mults[k] = st.base
   prices[k] = st.remaining
  end
+ if Cfg.upgradeMode == "ActiveStat" then
+  local actKey = Fn.resolveActiveTrainingStat(State.activeTrainStat, Cfg.trainEnabled, Cfg.upgradeStats, Cfg.upgradeMobMaxMult, mults, prices)
+  if actKey then return actKey, "Active:" .. actKey end
+ end
+ local deficits = Fn.scanMainQuestDeficits()
  local hasMQ = Fn.scanActiveMonsterQuests() ~= nil
- return Fn.pickUpgradeStatFromData(Cfg.upgradeStats, deficits, hasMQ, mults, prices)
+ return Fn.pickUpgradeStatFromData(Cfg.upgradeStats, deficits, hasMQ, mults, prices, Cfg.upgradeMobMaxMult)
+end
+function Fn.getUpgradeTargetPreview()
+ local targetStat, reason
+ if Cfg.upgradeMode ~= "SmartAuto" and Cfg.upgradeMode ~= "ActiveStat" and Const.UPGRADE_INFO[Cfg.upgradeMode] then
+  targetStat, reason = Cfg.upgradeMode, "Manual:" .. Cfg.upgradeMode
+ else
+  targetStat, reason = Fn.pickNextUpgradeStat()
+ end
+ if not targetStat then return nil, reason or "No stats checked", nil end
+ local st = Fn.getStatMultiState(targetStat)
+ local tokens = Fn.getExtraStatOrNil({ "Token" })
+ local prog = Fn.formatUpgradeProgressLine(targetStat, st, tokens, Fn.getTokenRatePerMin(), Cfg.upgradeTokenReserve)
+ return targetStat, reason, prog
 end
 function Fn.tryAutoUpgrade(forcedStat)
  if State.destroyed then return nil end
  local targetStat, reason
  if forcedStat and Const.UPGRADE_INFO[forcedStat] then
   targetStat, reason = forcedStat, "Manual:" .. forcedStat
- elseif Cfg.upgradeMode ~= "SmartAuto" and Const.UPGRADE_INFO[Cfg.upgradeMode] then
+ elseif Cfg.upgradeMode ~= "SmartAuto" and Cfg.upgradeMode ~= "ActiveStat" and Const.UPGRADE_INFO[Cfg.upgradeMode] then
   targetStat, reason = Cfg.upgradeMode, "Manual:" .. Cfg.upgradeMode
  else
   targetStat, reason = Fn.pickNextUpgradeStat()
@@ -2418,13 +2911,22 @@ function Fn.tryAutoUpgrade(forcedStat)
  if not info then return reason or "No stats checked" end
  local now = os.clock()
  if (now - (State.lastUpgradeAttemptTick or 0)) < 2.0 then return reason .. " (Cooldown)" end
- local price = Fn.getNextUpgradePrice(targetStat)
+ local st = Fn.getStatMultiState(targetStat)
+ local price = st.remaining
  if not price or price <= 0 then return reason .. " (Price unknown)" end
  local tokens = Fn.getExtraStatOrNil({ "Token" })
  if tokens == nil then return reason .. " (Tokens unknown)" end
- local canFire, action, amt = Fn.evaluateAutoUpgradeAction(tokens, price, Cfg.autoUpgradePartial == true, Cfg.autoUpgradePartialMinTokens)
+ local elapsedPartial = (State.lastPartialUpgradeTick and State.lastPartialUpgradeTick > 0) and (now - State.lastPartialUpgradeTick) or math.huge
+ local canFire, action, amt = Fn.evaluateAutoUpgradeAction(
+  tokens, price, Cfg.autoUpgradePartial == true, Cfg.autoUpgradePartialMinTokens,
+  st.fullPrice, Cfg.autoUpgradePartialPct, Cfg.autoUpgradePartialCooldown, elapsedPartial, Cfg.upgradeTokenReserve
+ )
  if not canFire then
-  if action == "wait_partial" then
+  if action == "wait_reserve" then
+   return reason .. " (Reserve: need " .. Fn.formatNum(amt) .. ")"
+  elseif action == "wait_partial_cd" then
+   return reason .. " (Partial CD " .. tostring(amt) .. "s)"
+  elseif action == "wait_partial" then
    return reason .. " (Need " .. Fn.formatNum(amt) .. " for partial, " .. Fn.formatNum(price) .. " left)"
   end
   return reason .. " (Need " .. Fn.formatNum(price) .. ")"
@@ -2432,10 +2934,13 @@ function Fn.tryAutoUpgrade(forcedStat)
  State.lastUpgradeAttemptTick = now
  local ok = Fn.fireRemote({ "StatMultiplier", info.code })
  if not ok then return reason .. " (Remote failed)" end
- if action == "partial" then return reason .. " (Partial +" .. Fn.formatNum(amt) .. ")" end
+ if action == "partial" then
+  State.lastPartialUpgradeTick = now
+  return reason .. " (Partial +" .. Fn.formatNum(amt) .. ")"
+ end
  return reason
 end
--- spts-v9 module: 06-tools-and-state - tool handling, flight, warnings, HP samples, meditation, chain metadata
+-- Section: 06-tools-and-state - tool handling, flight, warnings, HP samples, meditation, chain metadata
 function Fn.findTool(name)
  local char = LocalPlayer and LocalPlayer.Character
  if char then
@@ -2831,6 +3336,19 @@ function Fn.stopSoulAttack(force)
   if ok then State.soulLockPart = nil end
  end
 end
+function Fn.toRomanNumeral(n)
+ local num = math.floor(tonumber(n) or 0)
+ if num <= 0 or num > 50 then return tostring(num) end
+ local map = { { 50, "L" }, { 40, "XL" }, { 10, "X" }, { 9, "IX" }, { 5, "V" }, { 4, "IV" }, { 1, "I" } }
+ local out = ""
+ for _, pair in ipairs(map) do
+  while num >= pair[1] do
+   out = out .. pair[2]
+   num = num - pair[1]
+  end
+ end
+ return out
+end
 function Fn.getChainLabel(tier)
  if not tier or tier <= 0 then return "None" end
  local lbl = nil
@@ -2843,7 +3361,7 @@ function Fn.getChainLabel(tier)
  for _, c in ipairs(Const.CHAIN_TIERS) do
   if c.tier == tier then return c.label end
  end
- return "Chains " .. tostring(tier)
+ return "Chains " .. Fn.toRomanNumeral(tier)
 end
 function Fn.getChainTiers()
  local cds = Fn.getCDS()
@@ -2916,7 +3434,7 @@ function Fn.getFistWeightLabel(tier)
   local fwf = sg and sg:FindFirstChild("FistUpgradeFrame")
   local btn = fwf and fwf:FindFirstChild("TxtBtn" .. tostring(tier + 1))
   if btn and btn:IsA("TextButton") and btn.Text ~= "" then lbl = btn.Text end end)
- return lbl or (Const.FS_WEIGHT_LABELS and Const.FS_WEIGHT_LABELS[tier]) or ("Weight " .. tostring(tier))
+ return lbl or (Const.FS_WEIGHT_LABELS and Const.FS_WEIGHT_LABELS[tier]) or ("Weight " .. Fn.toRomanNumeral(tier))
 end
 function Fn.getBestFistWeightTier(fsVal)
  fsVal = tonumber(fsVal) or 0
@@ -2946,7 +3464,7 @@ function Fn.getBestFistWeightTier(fsVal)
  end
  return 0
 end
--- spts-v9 module: 07-weights-and-chains - chain and leg-weight equipment management
+-- Section: 07-weights-and-chains - chain and leg-weight equipment management
 function Fn.unequipFistWeights(force)
  local _, inChar = Fn.findTool("Fist Training2")
  if not force and State.activeFistWeight == 0 and not inChar then return end
@@ -2979,31 +3497,69 @@ function Fn.equipBestFistWeight(fsVal, forceManual)
  end
  return bestFw
 end
+function Fn.getServerConfirmedChainTier()
+ local rawNum = nil
+ Fn.try("weights", function()
+  local map = Svc.Workspace:FindFirstChild("Map")
+  local warnRoot = map and map:FindFirstChild("Training_WarnBbGuis")
+  local btf = warnRoot and warnRoot:FindFirstChild("BodyToughness")
+  local water = btf and btf:FindFirstChild("Water")
+  local gui = water and water:FindFirstChild("WarnBBGui")
+  local lbl = gui and gui:FindFirstChild("TextLabel")
+  if lbl then rawNum = lbl:GetAttribute("NumRaw") end
+ end)
+ return Fn.resolveLiveEquippedChainTier(rawNum, Fn.getChainTiers())
+end
 function Fn.unequipChain(force)
  local _, inChar = Fn.findTool("BTWeight")
  if not force and not State.chainEquipped and State.activeChainTier == 0 and not inChar then return end
  if not stopRetryReady("chain", force) then return end
  local ok = Fn.fireRemote({ "BTWeight_Request", 0 })
  if inChar then Fn.unequipToolsIfHolding({ "BTWeight" }) end
- if ok then State.chainEquipped = false; State.activeChainTier = 0; State.activeChainLabel = "None" end
+ if force or ok then
+  State.chainEquipped = false
+  State.activeChainTier = 0
+  State.activeChainLabel = "None"
+  State.chainMismatchCount = 0
+ end
+end
+function Fn.onLeaveBtTraining(targetStat)
+ Fn.unequipChain(true)
+ Fn.unequipToolsIfHolding({ "Push Up" })
+ State.lastZoneName = nil
+ State.zoneArrivalTick = 0
+ State.btInZoneTick = 0
+ State.btCurrentPick = nil
+ State.chainMismatchCount = 0
+ State.hpSamples = {}
+ local _, hum = Fn.getCharParts()
+ local hpRatio = (hum and hum.MaxHealth and hum.MaxHealth > 0) and (hum.Health / hum.MaxHealth) or 1
+ if Fn.shouldClearRestOnStatSwitch(State.resting, State.retreatReason, targetStat, hpRatio) then
+  State.resting = false
+  State.retreatReason = nil
+  State.retreatLiftY = nil
+  State.retreatCooldownUntil = 0
+ end
+end
+function Fn.onEnterBtTraining()
+ State.lastZoneName = nil
+ State.zoneArrivalTick = 0
+ State.btInZoneTick = 0
+ State.btCurrentPick = nil
+ State.hpSamples = {}
+ local _, hum = Fn.getCharParts()
+ local hpRatio = (hum and hum.MaxHealth and hum.MaxHealth > 0) and (hum.Health / hum.MaxHealth) or 1
+ if Fn.shouldClearRestOnStatSwitch(State.resting, State.retreatReason, "BT", hpRatio) then
+  State.resting = false
+  State.retreatReason = nil
+  State.retreatLiftY = nil
+  State.retreatCooldownUntil = 0
+ end
 end
 function Fn.equipChainTier(tier, forceManual)
  if not forceManual and not Cfg.autoEquipChain then return end
  if not tier or tier <= 0 then
   Fn.unequipChain()
-  return
- end
- Fn.setFlightState(false, os.clock())
- local btTool = Fn.equipToolByName("BTWeight")
- if not btTool then return end
- local now = os.clock()
- if not forceManual and State.chainEquipped and State.activeChainTier == tier and (now - State.lastChainTick) < 3.0 then
-  return
- end
- if not forceManual and not stopRetryReady("chainEquip", false) then return end
- local fireOk = Fn.fireRemote({ "BTWeight_Request", tier })
- if not fireOk then
-  State.lastChainTick = now
   return
  end
  local function hideBtWeightUi()
@@ -3012,8 +3568,39 @@ function Fn.equipChainTier(tier, forceManual)
    local btwf = sg and sg:FindFirstChild("BTWeightFrame")
    if btwf then btwf.Visible = false end end)
  end
+ Fn.setFlightState(false, os.clock())
+ local _, wasInChar = Fn.findTool("BTWeight")
+ if not wasInChar then
+  State.chainEquipped = false
+  State.activeChainTier = 0
+  State.activeChainLabel = "None"
+ end
+ local btTool = Fn.equipToolByName("BTWeight")
+ if not btTool then return end
+ local now = os.clock()
+ if wasInChar and not forceManual and State.chainEquipped and State.activeChainTier == tier and (now - (State.lastChainTick or 0)) >= 1.2 then
+  local liveTier = Fn.getServerConfirmedChainTier()
+  if liveTier ~= nil and liveTier ~= tier then
+   State.chainEquipped = false
+   State.activeChainTier = liveTier
+   State.chainMismatchCount = (State.chainMismatchCount or 0) + 1
+  elseif liveTier == tier then
+   State.chainMismatchCount = 0
+  end
+ end
+ if not Fn.shouldFireChainEquipRemote(wasInChar, State.chainEquipped, State.activeChainTier, tier, now, State.lastChainTick, State.lastChainReequipTick, forceManual) then
+  if not wasInChar then hideBtWeightUi(); task.defer(hideBtWeightUi) end
+  return
+ end
+ if wasInChar and not forceManual and not stopRetryReady("chainEquip", false) then return end
+ local fireOk = Fn.fireRemote({ "BTWeight_Request", tier })
+ if not fireOk then
+  State.lastChainTick = now
+  return
+ end
  hideBtWeightUi()
  task.defer(hideBtWeightUi)
+ if not wasInChar then State.lastChainReequipTick = now end
  State.chainEquipped = true
  State.activeChainTier = tier
  State.activeChainLabel = Fn.getChainLabel(tier)
@@ -3250,7 +3837,7 @@ function Fn.equipBestWeights(ms, jp, wantMS, wantJP, forceManual)
   end
  end
 end
--- spts-v9 module: 08-movement - safe position search, noclip, float/ground movement, retreat, zone requirements
+-- Section: 08-movement - safe position search, noclip, float/ground movement, retreat, zone requirements
 function Fn.findSecludedSafePos()
  if State.localSafePad then
   Fn.try("movement", function() State.localSafePad:Destroy() end)
@@ -3413,26 +4000,35 @@ function Fn.canUseInvisibilitySkill()
  local questNo = Fn.getEffectiveMainQuestNo(cpd)
  return questNo >= 4
 end
+function Fn.shouldDisableAutofarmInvisibility(now)
+ now = tonumber(now) or 0
+ return (Cfg.monsterFarmEnabled == true) or (Cfg.rangedSphereEnabled == true)
+  or (State.soulLockPart ~= nil) or ((now - (State.lastAtkTick or 0)) < 1.5)
+end
 function Fn.wantsAutofarmInvisibility(now)
  local train = Cfg.trainEnabled
  local autoTraining = (train.BT or train.FS or train.PP or train.MS or train.JP or Cfg.autoBasicQuests or Cfg.autoDailyQuests or Cfg.autoWeeklyQuests) == true
- local attacking = Cfg.monsterFarmEnabled or Cfg.rangedSphereEnabled or State.soulLockPart ~= nil
-  or (now - (State.lastAtkTick or 0)) < 1.5
- return autoTraining and not attacking
+ return autoTraining and not Fn.shouldDisableAutofarmInvisibility(now)
 end
 function Fn.nextAutofarmInvisibility(want, current, engaged, sinceRequest, now, canUse)
- if want then engaged = true end
- if not engaged then return false, false end
- if current == want then
- if (not want) and (now - sinceRequest) >= 5.0 then engaged = false end
-  return false, engaged
+ if want then
+  engaged = true
+  if current then return false, true end
+  if (now - sinceRequest) < 5.0 or not canUse then return false, true end
+  return true, true
  end
- if (now - sinceRequest) < 5.0 or not canUse then return false, engaged end
- return true, engaged
+ if not engaged then return false, false end
+ if not current then return false, false end
+ if (now - sinceRequest) < 5.0 or not canUse then return false, true end
+ return true, false
 end
 function Fn.updateAutofarmInvisibility(now)
  now = now or os.clock()
  local want = Fn.wantsAutofarmInvisibility(now)
+ if not want and not Fn.shouldDisableAutofarmInvisibility(now) then
+  State.autoInvisEngaged = false
+  return
+ end
  local current = Fn.isGameInvisible()
  local toggle, engaged = Fn.nextAutofarmInvisibility(want, current, State.autoInvisEngaged,
   State.autoInvisLastReqTick or 0, now, Fn.canUseInvisibilitySkill())
@@ -3520,6 +4116,33 @@ function Fn.clearZonePad()
  local stray = Svc.Workspace:FindFirstChild("SPTS_ZonePad")
  if stray then Fn.try("movement", function() stray:Destroy() end) end
 end
+function Fn.isPointStrictlyInBox(localPos, boxSize, marginXZ, marginY)
+ if not localPos or not boxSize or localPos.X == nil or boxSize.X == nil then return false end
+ local hx, hy, hz = boxSize.X * 0.5, boxSize.Y * 0.5, boxSize.Z * 0.5
+ local mXZ = math.max(0, tonumber(marginXZ) or 0.25)
+ local mY = math.max(0, tonumber(marginY) or 0.25)
+ return math.abs(localPos.X) <= math.max(0.25, hx - mXZ)
+  and math.abs(localPos.Z) <= math.max(0.25, hz - mXZ)
+  and math.abs(localPos.Y) <= math.max(0.25, hy - mY)
+end
+function Fn.getZoneInBoxMarginY(zoneSizeY, needsPad)
+ if needsPad == true then return 0.25 end
+ local sy = tonumber(zoneSizeY) or 0
+ if sy > 0 and sy <= 12 then return 0 end
+ return 0.25
+end
+function Fn.computeFlightSteerStopDist(hasZonePart, inZone, stopRadius)
+ if hasZonePart == true then
+  return (inZone == true) and 1.2 or 0.35
+ end
+ return math.min(tonumber(stopRadius) or 5, 3.5)
+end
+function Fn.isStrictlyInsideZonePart(pos, zonePart, marginXZ, marginY)
+ if typeof(pos) ~= "Vector3" or not zonePart or not zonePart.Parent or not zonePart:IsA("BasePart") then return false end
+ local ok, loc = Fn.try("movement", function() return zonePart.CFrame:PointToObjectSpace(pos) end)
+ if not ok or typeof(loc) ~= "Vector3" then return false end
+ return Fn.isPointStrictlyInBox(loc, zonePart.Size, marginXZ, marginY)
+end
 function Fn.isInsideZonePart(pos, zonePart)
  if typeof(pos) ~= "Vector3" or not zonePart or not zonePart.Parent or not zonePart:IsA("BasePart") then return false end
  local ok, loc = Fn.try("movement", function() return zonePart.CFrame:PointToObjectSpace(pos) end)
@@ -3564,16 +4187,19 @@ function Fn.stepFloatTowards(hum, root, targetPos, stopRadius, zonePart, needsPa
  local dist = offset.Magnitude
  local horizDist = Vector3.new(offset.X, 0, offset.Z).Magnitude
  local vertDist = math.abs(offset.Y)
- local inZone = zonePart and Fn.isInsideZonePart(root.Position, zonePart)
+ local marginY = zonePart and Fn.getZoneInBoxMarginY(zonePart.Size.Y, needsPad) or 0.25
+ local inZone = zonePart and Fn.isStrictlyInsideZonePart(root.Position, zonePart, 0.25, marginY)
  local tightR = math.min(stopRadius, 3.5)
  local arrivedNow = false
  local isMoving = State.floatActive or State.nativeTravelActive
  if not isMoving then
   if needsPad then
    arrivedNow = (horizDist <= 9.5 and vertDist <= 7 and (not zonePart or inZone))
+  elseif zonePart then
+   arrivedNow = inZone and ((dist <= stopRadius + 4) or (horizDist <= stopRadius + 4 and vertDist <= math.max(stopRadius + 8, 12))
+    or Fn.hasSolidGroundUnder(root.Position, 16))
   else
    arrivedNow = (dist <= stopRadius + 4) or (horizDist <= stopRadius + 4 and vertDist <= math.max(stopRadius + 8, 12))
-    or (inZone and Fn.hasSolidGroundUnder(root.Position, 16))
   end
  else
   if zonePart then
@@ -3618,7 +4244,7 @@ function Fn.stepFloatTowards(hum, root, targetPos, stopRadius, zonePart, needsPa
  Fn.clearZonePad()
  local useNative = Fn.isFlightUnlocked()
  local now = os.clock()
- if preserveChains and inZone and dist <= 14 then
+ if Fn.shouldPreserveChainDuringMove(preserveChains, inZone, dist, State.btCurrentPick and State.btCurrentPick.chain or 0, State.activeChainTier) then
   Fn.stopMeditation(nil, useNative)
   Fn.stopSoulAttack()
   if not useNative then Fn.setFlightState(false, now) end
@@ -3697,7 +4323,7 @@ function Fn.stepFloatTowards(hum, root, targetPos, stopRadius, zonePart, needsPa
     end
    end
    State.flightSteerClimb = (horizDist > 45) and (not needEntryNoclip)
-   State.flightSteerStopDist = zonePart and 1.5 or math.min(stopRadius, 3.5)
+   State.flightSteerStopDist = Fn.computeFlightSteerStopDist(zonePart ~= nil, inZone == true, stopRadius)
    State.flightSteerTarget = aimPos
    return false
   end
@@ -3880,9 +4506,66 @@ function Fn.meetsZoneReqs(tier, statVal, chainTier, statKey)
  end
  return true, nil
 end
--- spts-v9 module: 09-zone-monsters - zone selection, monster targeting and attacks, equipment clicks
+-- Section: 09-zone-monsters - zone selection, monster targeting and attacks, equipment clicks
 function Fn.btCandKey(chain, idx)
  return ("%d:%d"):format(chain or 0, idx or 0)
+end
+function Fn.shouldClearRestOnStatSwitch(resting, retreatReason, targetStat, hpRatio)
+ if not resting then return false end
+ if targetStat == nil then return true end
+ local r = tostring(retreatReason or "")
+ local isBtReason = (r == "Chained BT Drain" or r == "Lethal Chained BT" or r == "Lethal BT Zone" or r == "Low HP" or r == "Quest Low HP" or string.find(r, "BT", 1, true) ~= nil)
+ local hp = tonumber(hpRatio) or 1
+ if targetStat == "MS" or targetStat == "JP" then return isBtReason and hp >= 0.35 end
+ if targetStat == "FS" or targetStat == "PP" or targetStat == "Monster" or targetStat == "Sphere" then return isBtReason and hp >= 0.40 end
+ if targetStat == "BT" then return (not isBtReason) and hp >= 0.45 end
+ return false
+end
+function Fn.shouldFireChainEquipRemote(wasInChar, chainEquipped, activeChainTier, targetTier, now, lastChainTick, lastChainReequipTick, forceManual)
+ if not targetTier or targetTier <= 0 then return false end
+ if forceManual == true then return true end
+ if not wasInChar then return (now - (lastChainReequipTick or 0)) >= 0.35 end
+ if chainEquipped and activeChainTier == targetTier and (now - (lastChainTick or 0)) < 3.0 then return false end
+ return true
+end
+function Fn.resolveLiveEquippedChainTier(waterNumRaw, chainTiers)
+ local v = tonumber(waterNumRaw)
+ if not v then return nil end
+ if v <= 1000 then return 0 end
+ local tiers = (type(chainTiers) == "table" and #chainTiers > 0) and chainTiers or Const.CHAIN_TIERS
+ for _, c in ipairs(tiers) do
+  local a = tonumber(c.areaStart)
+  if a and a > 0 and math.abs(v - a) <= math.max(1, a * 0.01) then
+   return c.tier
+  end
+ end
+ return nil
+end
+function Fn.shouldHoldForBtWeightReplication(hasBtTool, mqNo, btVal, now, lastRespawnTick)
+ if hasBtTool then return false end
+ local rTick = tonumber(lastRespawnTick) or 0
+ if rTick <= 0 or ((tonumber(now) or 0) - rTick) >= 3.0 then return false end
+ return (tonumber(mqNo) or 0) >= 23 and (tonumber(btVal) or 0) >= 25e12
+end
+function Fn.isBtChainedRetreatLethal(zoneArrivalTick, now, hpRatio, hpDrop1s, recentDangerWarn)
+ if recentDangerWarn == true then return true end
+ local drop = tonumber(hpDrop1s) or 0
+ if drop >= 0.25 then return true end
+ local arr = tonumber(zoneArrivalTick) or 0
+ if arr <= 0 then return false end
+ local dwell = (tonumber(now) or 0) - arr
+ local hp = tonumber(hpRatio) or 1
+ if dwell < 4.5 and drop >= 0.16 then return true end
+ if dwell < 8.0 and hp < 0.25 then return true end
+ return false
+end
+function Fn.shouldPreserveChainDuringMove(preserveChains, inZone, dist, targetChainTier, activeChainTier)
+ if preserveChains ~= true then return false end
+ local d = tonumber(dist) or math.huge
+ if inZone == true and d <= 18 then return true end
+ local tCh = tonumber(targetChainTier) or 0
+ local aCh = tonumber(activeChainTier) or 0
+ return d <= 10 and tCh > 0 and tCh == aCh
 end
 function Fn.countBtUnsafe()
  local n = 0
@@ -3982,7 +4665,7 @@ function Fn.recordBtRetreat(btVal, now, isLethal, reason)
   State.btRetreatHistory = State.btRetreatHistory or {}
   local key = Fn.btCandKey(chain, pick.idx)
   local hist = State.btRetreatHistory[key]
-  if hist and (now - (hist.lastTick or 0)) <= 75.0 then
+  if hist and (now - (hist.lastTick or 0)) <= 180.0 then
    hist.count = (hist.count or 1) + 1
    hist.lastTick = now
   else
@@ -4083,6 +4766,9 @@ function Fn.resolveStatZone(statKey, overrideSelKey)
   local cpd = Fn.getClientData()
   local mqNo = Fn.getEffectiveMainQuestNo(cpd)
   local hasBTWeight = Cfg.autoEquipChain and (Fn.findTool("BTWeight") ~= nil)
+  if Cfg.autoEquipChain and Fn.shouldHoldForBtWeightReplication(hasBTWeight, mqNo, statVal, now, State.lastRespawnTick) then
+   return "Waiting for BTWeight...", nil, 0, 0, nil
+  end
   if next(zoneMap) == nil then
    State.btCurrentPick = nil
    State.btFallbackFrom = nil
@@ -4285,6 +4971,9 @@ function Fn.resolveStatZone(statKey, overrideSelKey)
  local first = cfg.zones[1]
  return first and first.name or statKey, zoneMap[1], first and first.req or 0, 0, nil, zoneParts[1], zonePads[1] == true
 end
+function Fn.shouldFallbackEventMonster(isEventOnly, spawnExists)
+ return (isEventOnly == true) and (spawnExists == false)
+end
 function Fn.evaluateMonsterSafety(bt, fs, pp, mqNo, info, attackMode, soulReqMq)
  bt = tonumber(bt) or 0
  fs = tonumber(fs) or 0
@@ -4389,15 +5078,23 @@ function Fn.resolveMonsterTargetTier(selectedMonster)
    return 1, nil, nil
   end
  else
-  local chosenId = nil
+  local chosenId, chosenEntry = nil, nil
   local selLow = string.lower(tostring(selectedMonster))
   for _, m in ipairs(Const.MONSTER_LIST) do
    if string.lower(m.name) == selLow or string.lower(m.key) == selLow or tostring(m.id) == selLow then
     chosenId = m.id
+    chosenEntry = m
     break
    end
   end
   if not chosenId then return nil, "Unknown monster: " .. tostring(selectedMonster), nil end
+  if chosenEntry and chosenEntry.eventOnly == true then
+   local msFolder = Svc.Workspace:FindFirstChild("MonsterSpawns")
+   local spawnExists = (msFolder ~= nil) and (msFolder:FindFirstChild(tostring(chosenEntry.id)) ~= nil)
+   if Fn.shouldFallbackEventMonster(true, spawnExists) then
+    return Fn.resolveMonsterTargetTier("AutoBest")
+   end
+  end
   if Cfg.monsterReqCheck then
    local safe, reason = Fn.isMonsterTierSafe(chosenId, Cfg.monsterAttackMode)
    if not safe then return nil, reason, nil end
@@ -4749,7 +5446,7 @@ function Fn.stepRangedSphereFarm(now, char, hum, root, fsVal, msVal, jpVal, hpPc
   Fn.setStatus(("Status: Waiting %s spawn (%dm)%s%s | HP: %d%%"):format(spCfg.pairLabel, hoverH, sideSuffix, fsWarn, hpPct))
  end
 end
--- spts-v9 module: 10-quests-and-shards - main quest turn-in, daily/weekly/collection rewards, shard crafting
+-- Section: 10-quests-and-shards - main quest turn-in, daily/weekly/collection rewards, shard crafting
 function Fn.isMainQuestTurnInReady()
  local cpd = Fn.getClientData()
  local qList = Fn.getQuestInfoList()
@@ -4946,7 +5643,7 @@ function Fn.stepMainQuestTurnIn(hum, root, now)
  Fn.setStatus("Status: Claiming Main Quest (Sath)")
  return true
 end
-local function claimEnabledRewardsInternal()
+function Fn.claimEnabledRewardsInternal()
  local cpd = Fn.getClientData()
  local cds = Fn.getCDS()
  if type(cpd) ~= "table" then return 0 end
@@ -5122,7 +5819,7 @@ end
 function Fn.claimEnabledRewards()
  if State.destroyed or State.claimBusy then return 0 end
  State.claimBusy = true
- local ok, result = pcall(claimEnabledRewardsInternal)
+ local ok, result = pcall(Fn.claimEnabledRewardsInternal)
  State.claimBusy = false
  if not ok then
   warn("[SPTS] Claim pass failed:", result)
@@ -5410,7 +6107,6 @@ function Fn.formatSpecialAndGrimSummary(sqCfgQuests, questData, stats)
    local st = type(spState[qKey]) == "table" and spState[qKey] or {}
    local nm = (type(def) == "table" and type(def.Name) == "string" and def.Name ~= "") and def.Name or qKey
    if st.Done == true then
-    table.insert(parts, nm .. ": Done")
    elseif type(def) == "table" and type(def.Goals) == "table" and #def.Goals > 0 then
     local met = 0
     local extra = nil
@@ -5443,12 +6139,8 @@ function Fn.formatSpecialAndGrimSummary(sqCfgQuests, questData, stats)
   end
  end
  local gq = type(qd.GrimQuest) == "table" and qd.GrimQuest or nil
- if gq then
-  if gq.Done == true then
-   table.insert(parts, "Grim: Done")
-  elseif (tonumber(gq.No) or 0) > 0 then
-   table.insert(parts, ("Grim: #%d"):format(math.floor(tonumber(gq.No) or 0)))
-  end
+ if gq and gq.Done ~= true and (tonumber(gq.No) or 0) > 0 then
+  table.insert(parts, ("Grim: #%d"):format(math.floor(tonumber(gq.No) or 0)))
  end
  return (#parts > 0) and ("Special: " .. table.concat(parts, " · ")) or ""
 end
@@ -5525,7 +6217,7 @@ function Fn.buyShardShopItem(itemKey)
  end
  return true, ("Bought %s (%s Shards)"):format(tostring(info.Name or itemKey), Fn.formatNum(price))
 end
--- spts-v9 module: 11-remote-controls - remote control links, selector menus and URL builders
+-- Section: 11-remote-controls - remote control links, selector menus and URL builders
 function Fn.formatDurationMins(mins)
  mins = math.max(0, math.floor(tonumber(mins) or 0))
  local d = math.floor(mins / 1440)
@@ -5783,7 +6475,7 @@ function Fn.sendRemoteSelectorMenu(kind)
   fields = chunkItemsIntoFields(packs, "Shard Packs (1-10)")
   for _, f in ipairs(chunkItemsIntoFields({
    lnk("1x", "!batch 1x"), lnk("3x", "!batch 3x"), lnk("9x", "!batch 9x"),
-   lnk("Upg: Smart", "!upgrademode smartauto"), lnk("Upg: BT", "!upgrademode bt"), lnk("Upg: FS", "!upgrademode fs"),
+   lnk("Upg: Smart", "!upgrademode smartauto"), lnk("Upg: Active", "!upgrademode activestat"), lnk("Upg: BT", "!upgrademode bt"), lnk("Upg: FS", "!upgrademode fs"),
    lnk("Upg: PP", "!upgrademode pp"), lnk("Upg: MS", "!upgrademode ms"), lnk("Upg: JP", "!upgrademode jp"),
   }, "Batch & Upgrade Mode")) do
    table.insert(fields, f)
@@ -5836,23 +6528,30 @@ function Fn.sendRemoteSelectorMenu(kind)
  local ok, msg = Fn.postWebhookPayload(Cfg.webhookUrl, payload, false, false, rows)
  return ok, ok and "Selector sent" or msg
 end
--- spts-v9 module: 12-webhook-reporting - webhook posting, embeds, status reports and GUI sync
+-- Section: 12-webhook-reporting - webhook posting, embeds, status reports and GUI sync
 function Fn.postWebhookPayload(url, payloadObj, attachButtons, forceControls, customComponents)
  local deadline = os.clock() + 5.0
- while State.webhookPostBusy do
+ local myToken = nil
+ while true do
   if State.destroyed then return false, "Destroyed" end
-  local started = State.webhookPostStartedAt or 0
-  if started > 0 and (os.clock() - started) >= 20.0 then
-   State.webhookPostBusy = false
+  local now = os.clock()
+  if State.webhookPostBusy then
+   local started = State.webhookPostStartedAt or 0
+   if started > 0 and (now - started) >= 20.0 then
+    State.webhookPostBusy = false
+    State.webhookPostStartedAt = 0
+   end
+  end
+  if not State.webhookPostBusy then
+   myToken = (State.webhookPostToken or 0) + 1
+   State.webhookPostToken = myToken
+   State.webhookPostBusy = true
+   State.webhookPostStartedAt = now
    break
   end
-  if os.clock() >= deadline then return false, "Webhook busy" end
+  if now >= deadline then return false, "Webhook busy" end
   task.wait(0.1)
  end
- State.webhookPostBusy = true
- State.webhookPostStartedAt = os.clock()
- local myToken = (State.webhookPostToken or 0) + 1
- State.webhookPostToken = myToken
  local okPost, sentOk, sentMsg = pcall(Fn.postWebhookPayloadInner, url, payloadObj, attachButtons, forceControls, customComponents)
  if State.webhookPostToken == myToken then
   State.webhookPostBusy = false
@@ -6031,6 +6730,10 @@ function Fn.buildTrackerEmbed(customNote, windowSecs, skipReset)
  else
   aliveFieldVal = ("%s (No rank time req)"):format(alive.aliveText)
  end
+ local nextRankLine = Fn.getNextRankSummary and Fn.getNextRankSummary() or nil
+ if nextRankLine and nextRankLine ~= "" then
+  aliveFieldVal = aliveFieldVal .. "\n" .. nextRankLine
+ end
  local activeModes = {}
  for _, sk in ipairs(Const.STAT_KEYS) do
   if Cfg.trainEnabled[sk] then
@@ -6063,9 +6766,15 @@ function Fn.buildTrackerEmbed(customNote, windowSecs, skipReset)
   { name = "Server", value = serverFieldVal, inline = true },
   { name = "Active Mode", value = (type(customNote) == "string" and customNote ~= "") and (activeStr .. " · " .. customNote) or activeStr, inline = false },
  }
- local upgSummary = Fn.formatUpgradeSummary(Cfg.autoUpgradeEnabled, Cfg.upgradeMode, Cfg.upgradeStats, State.upgradeMigrationPaused, Cfg.autoUpgradePartial, Cfg.autoUpgradePartialMinTokens)
+ local upgSummary = Fn.formatUpgradeSummary(
+  Cfg.autoUpgradeEnabled, Cfg.upgradeMode, Cfg.upgradeStats, State.upgradeMigrationPaused,
+  Cfg.autoUpgradePartial, Cfg.autoUpgradePartialMinTokens, Cfg.autoUpgradePartialPct,
+  Cfg.autoUpgradePartialCooldown, Cfg.upgradeMobMaxMult, Cfg.upgradeTokenReserve
+ )
  if upgSummary then
-  table.insert(fields, { name = "Auto Upgrade", value = upgSummary, inline = false })
+  local _, _, progLine = Fn.getUpgradeTargetPreview()
+  local val = progLine and (upgSummary .. "\n" .. progLine) or upgSummary
+  table.insert(fields, { name = "Auto Upgrade", value = val, inline = false })
  end
  local guardTxt = Fn.getGuardianStatusText()
  if guardTxt then
@@ -6246,7 +6955,19 @@ function Fn.syncAllGuiVisuals()
   if UI.autoUpgradeToggle then UI.autoUpgradeToggle:Set(Cfg.autoUpgradeEnabled == true) end
   if UI.autoUpgradePartialToggle then UI.autoUpgradePartialToggle:Set(Cfg.autoUpgradePartial == true) end
   if UI.upgradePartialMinDropdown and om.upgradePartialMin then
-   UI.upgradePartialMinDropdown:Set({ om.upgradePartialMin.keyToLabel[Cfg.autoUpgradePartialMinTokens] or "50K" })
+   local pLbl = om.upgradePartialMin.pctToLabel[Cfg.autoUpgradePartialPct]
+    or om.upgradePartialMin.keyToLabel[Cfg.autoUpgradePartialMinTokens]
+    or "50K"
+   UI.upgradePartialMinDropdown:Set({ pLbl })
+  end
+  if UI.upgradePartialCdDropdown and om.upgradePartialCd then
+   UI.upgradePartialCdDropdown:Set({ om.upgradePartialCd.keyToLabel[Cfg.autoUpgradePartialCooldown] or "None" })
+  end
+  if UI.upgradeMobCapDropdown and om.upgradeMobCap then
+   UI.upgradeMobCapDropdown:Set({ om.upgradeMobCap.keyToLabel[Cfg.upgradeMobMaxMult] or "Unlimited" })
+  end
+  if UI.upgradeReserveDropdown and om.upgradeReserve then
+   UI.upgradeReserveDropdown:Set({ om.upgradeReserve.keyToLabel[Cfg.upgradeTokenReserve] or "None (0)" })
   end
   if UI.upgradeModeDropdown then UI.upgradeModeDropdown:Set({ Cfg.upgradeMode or "SmartAuto" }) end
   if UI.upgradeStatsDropdown and om.upgradeStats then
@@ -6328,7 +7049,7 @@ function Fn.syncAllGuiVisuals()
  if UI.updateMiscHint then UI.updateMiscHint() end
  if UI.updateWebhookStatus then UI.updateWebhookStatus() end
 end
--- spts-v9 module: 13-remote-chat - remote command parsing and ntfy command polling
+-- Section: 13-remote-chat - remote command parsing and ntfy command polling
 function Fn.handleRemoteCommand(rawText, authorName)
  if State.destroyed then return false, "Destroyed" end
  if type(rawText) ~= "string" then return false, "Empty command" end
@@ -6363,7 +7084,7 @@ function Fn.handleRemoteCommand(rawText, authorName)
   summary = table.concat({
    "`!status` `!stop` `!claimnow` `!hop` `!rejoin` `!reset` `!diag`",
    "`!bt` `!fs` `!pp` `!ms` `!jp` `!monsters` `!rsphere` `!quests` `!daily` `!weekly` `!upgrade` `!craft` `!esp`",
-   "`!claim` `!legitclaim` `!equipbest` `!upgstat <bt|fs|pp|ms|jp|all|none>` `!upgpartial [on|off]` `!upgmin <amt>`",
+   "`!claim` `!legitclaim` `!equipbest` `!upgstat <bt|fs|pp|ms|jp|all|none>` `!upgpartial` `!upgmin` `!upgpct` `!upgcd` `!upgmobcap` `!upgreserve`",
    "`!menu <bt|fs|pp|monsters|shards>` | `!area <bt|fs|pp> <zone|auto|weights|none>`",
    "`!monster <autobest|quest|name>` `!attack <auto|both|pp|fs>` `!reqcheck`",
    "`!pack <1..10>` `!batch <1x|3x|9x>` `!crafttarget <item|none>` `!espstyle [compact|detailed]` `!rest <none|fs|pp|ms|jp>`",
@@ -6388,11 +7109,17 @@ function Fn.handleRemoteCommand(rawText, authorName)
   Cfg.trainEnabled[sk] = nv
   if nv then
    Fn.cancelGoTo()
-   if sk == "BT" then Fn.stopSoulAttack() end
+   if sk == "BT" then
+    Fn.stopSoulAttack()
+    Fn.onEnterBtTraining()
+   elseif not Cfg.trainEnabled.BT and (State.resting or State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight"))) then
+    Fn.onLeaveBtTraining(sk)
+   end
    Fn.scanAllLocations()
   elseif sk == "BT" then
+   local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+   Fn.onLeaveBtTraining(nextNonBt)
    Fn.clearRestIfIdle()
-   Fn.unequipChain()
   elseif sk == "PP" then
    Fn.clearRestIfIdle()
    Fn.stopMeditation()
@@ -6413,7 +7140,7 @@ function Fn.handleRemoteCommand(rawText, authorName)
    Cfg.trainEnabled.BT = false
    Cfg.rangedSphereEnabled = false
    State.rangedSphereAtPerch = false
-   Fn.unequipChain()
+   Fn.onLeaveBtTraining("Monster")
    Fn.unequipToolsIfHolding({ "Push Up" })
   else
    Fn.clearRestIfIdle()
@@ -6435,7 +7162,7 @@ function Fn.handleRemoteCommand(rawText, authorName)
    Fn.cancelGoTo()
    Cfg.monsterFarmEnabled = false
    Cfg.trainEnabled.BT = false
-   Fn.unequipChain()
+   Fn.onLeaveBtTraining("Sphere")
    Fn.stopSoulAttack()
    Fn.unequipToolsIfHolding({ "Push Up" })
   else
@@ -6561,7 +7288,9 @@ function Fn.handleRemoteCommand(rawText, authorName)
   if Cfg.autoBasicQuests then
    Fn.cancelGoTo(); Fn.stopSoulAttack()
   else
-   Fn.clearRestIfIdle(); Fn.unequipChain()
+   local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+   if not Cfg.trainEnabled.BT and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.onLeaveBtTraining(nextNonBt) end
+   Fn.clearRestIfIdle()
    if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP then Fn.unequipWeights() end
   end
   summary = ("Auto Main Quest -> **%s**"):format(Cfg.autoBasicQuests and "ON" or "OFF")
@@ -6571,7 +7300,10 @@ function Fn.handleRemoteCommand(rawText, authorName)
    Fn.cancelGoTo(); Fn.stopSoulAttack(); Fn.scanAllLocations()
   else
    Fn.clearRestIfIdle()
-   if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipChain() end
+   if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then
+    local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+    Fn.onLeaveBtTraining(nextNonBt)
+   end
    if not Cfg.trainEnabled.FS and not Cfg.rangedSphereEnabled and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipFistWeights() end
    if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipWeights() end
   end
@@ -6582,7 +7314,10 @@ function Fn.handleRemoteCommand(rawText, authorName)
    Fn.cancelGoTo(); Fn.stopSoulAttack(); Fn.scanAllLocations()
   else
    Fn.clearRestIfIdle()
-   if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipChain() end
+   if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then
+    local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+    Fn.onLeaveBtTraining(nextNonBt)
+   end
    if not Cfg.trainEnabled.FS and not Cfg.rangedSphereEnabled and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipFistWeights() end
    if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipWeights() end
   end
@@ -6640,10 +7375,10 @@ function Fn.handleRemoteCommand(rawText, authorName)
   Cfg.shardBatchKey = picked
   summary = ("Shard Batch -> **%s**"):format(picked)
  elseif cmd == "upgrademode" or cmd == "upgmode" then
-  local uMap = { smart = "SmartAuto", smartauto = "SmartAuto", auto = "SmartAuto", bt = "BT", fs = "FS", pp = "PP", ms = "MS", jp = "JP" }
+  local uMap = { smart = "SmartAuto", smartauto = "SmartAuto", auto = "SmartAuto", active = "ActiveStat", activestat = "ActiveStat", bt = "BT", fs = "FS", pp = "PP", ms = "MS", jp = "JP" }
   local picked = arg1 and uMap[arg1]
   if not picked then
-   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgrademode <smartauto|bt|fs|pp|ms|jp>`", 15158332)
+   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgrademode <smartauto|activestat|bt|fs|pp|ms|jp>`", 15158332)
    return false, "Invalid upgrade mode"
   end
   Cfg.upgradeMode = picked
@@ -6689,8 +7424,44 @@ function Fn.handleRemoteCommand(rawText, authorName)
    Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgmin <amount>` (e.g. `10k`, `50k`, `250k`, `1m`)", 15158332)
    return false, "Invalid min tokens"
   end
+  Cfg.autoUpgradePartialPct = 0
   Cfg.autoUpgradePartialMinTokens = math.clamp(math.floor(parsed + 0.5), 1000, 100000000)
   summary = ("Partial-Pay Min Tokens -> **%s**"):format(Fn.formatNum(Cfg.autoUpgradePartialMinTokens))
+ elseif cmd == "upgpct" then
+  local pct = tonumber(arg1)
+  if not pct or pct < 0 or pct > 50 then
+   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgpct <0..50>` (0 = fixed token threshold)", 15158332)
+   return false, "Invalid partial percent"
+  end
+  Cfg.autoUpgradePartialPct = math.floor(pct + 0.5)
+  summary = ("Partial-Pay Tier %% -> **%s**"):format(Cfg.autoUpgradePartialPct > 0 and (Cfg.autoUpgradePartialPct .. "%") or "Fixed Tokens")
+ elseif cmd == "upgcd" then
+  local cd = tonumber(arg1)
+  if not cd or cd < 0 or cd > 3600 then
+   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgcd <seconds>` (0..3600)", 15158332)
+   return false, "Invalid partial cooldown"
+  end
+  Cfg.autoUpgradePartialCooldown = math.floor(cd + 0.5)
+  summary = ("Partial-Pay Cooldown -> **%ds**"):format(Cfg.autoUpgradePartialCooldown)
+ elseif cmd == "upgmobcap" then
+  local cap = tonumber(arg1)
+  if not cap or cap < 0 then
+   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgmobcap <0|64|128|256|1024|4096>`", 15158332)
+   return false, "Invalid mob cap"
+  end
+  Cfg.upgradeMobMaxMult = math.floor(cap + 0.5)
+  summary = ("MS/JP Max Multiplier -> **%s**"):format(Cfg.upgradeMobMaxMult > 0 and ("x" .. Cfg.upgradeMobMaxMult) or "Unlimited")
+ elseif cmd == "upgreserve" then
+  local resVal = (arg1 == "0" or arg1 == "none" or arg1 == "off") and 0 or (arg1 and Fn.parseStatText(arg1) or nil)
+  if resVal == nil or resVal < 0 then
+   Fn.sendDiscordReply("SPTS Remote Error", "Use `!upgreserve <0|100k|500k|1m|5m|10m>`", 15158332)
+   return false, "Invalid reserve"
+  end
+  Cfg.upgradeTokenReserve = math.clamp(math.floor(resVal + 0.5), 0, 1e12)
+  summary = ("Token Reserve -> **%s**%s"):format(
+   Cfg.upgradeTokenReserve > 0 and Fn.formatNum(Cfg.upgradeTokenReserve) or "None (0)",
+   Cfg.upgradeTokenReserve > 0 and " (partial-pay paused)" or ""
+  )
  elseif cmd == "craft" or cmd == "autocraft" then
   Cfg.autoCraftShards = parseToggle(Cfg.autoCraftShards, arg1)
   if Cfg.autoCraftShards then Fn.captureCraftTargetBaseline() else State.craftTargetBaseline = nil end
@@ -6925,15 +7696,15 @@ function Fn.pollWebhookRemoteCommands()
    State.remotePollBusy = false
   end end)
 end
--- spts-v9 module: 14-server-history - visited/dead server bookkeeping and server-candidate selection
-local function currentHourBucket()
+-- Section: 14-server-history - visited/dead server bookkeeping and server-candidate selection
+function Fn.currentHourBucket()
  return tonumber(os.date("!%Y%m%d%H")) or 0
 end
-local function trimVisitedServers()
+function Fn.trimVisitedServers()
  while #State.allServerIds > 41 do table.remove(State.allServerIds, 2) end
 end
 function Fn.loadVisitedServers()
- State.actualHour = currentHourBucket()
+ State.actualHour = Fn.currentHourBucket()
  local raw = Fn.readFile(Const.HOP_FILE)
  if raw then
   local ok, decoded = Fn.try("server-history", function() return Svc.HttpService:JSONDecode(raw) end)
@@ -6942,7 +7713,7 @@ function Fn.loadVisitedServers()
    for i = 2, #decoded do
     if type(decoded[i]) == "string" and decoded[i] ~= "" then table.insert(State.allServerIds, decoded[i]) end
    end
-   trimVisitedServers()
+   Fn.trimVisitedServers()
   else
    Fn.delFile(Const.HOP_FILE)
    State.allServerIds = { State.actualHour }
@@ -6960,7 +7731,7 @@ function Fn.loadVisitedServers()
   end
   if not found then
    table.insert(State.allServerIds, game.JobId)
-   trimVisitedServers()
+   Fn.trimVisitedServers()
    local okH1, encH1 = Fn.try("server-history", function() return Svc.HttpService:JSONEncode(State.allServerIds) end)
    if okH1 and encH1 then Fn.writeFile(Const.HOP_FILE, encH1) end
   end
@@ -6969,7 +7740,7 @@ end
 Fn.loadVisitedServers()
 function Fn.recordVisitedServer(serverId)
  if type(serverId) ~= "string" or serverId == "" then return end
- local bucket = currentHourBucket()
+ local bucket = Fn.currentHourBucket()
  if bucket ~= State.actualHour then
   State.actualHour = bucket
   State.allServerIds = { bucket }
@@ -6979,13 +7750,13 @@ function Fn.recordVisitedServer(serverId)
   if tostring(State.allServerIds[i]) == serverId then return end
  end
  table.insert(State.allServerIds, serverId)
- trimVisitedServers()
+ Fn.trimVisitedServers()
  local okH2, encH2 = Fn.try("server-history", function() return Svc.HttpService:JSONEncode(State.allServerIds) end)
  if okH2 and encH2 then Fn.writeFile(Const.HOP_FILE, encH2) end
 end
 function Fn.isVisitedServer(serverId)
  if serverId == game.JobId then return true end
- if currentHourBucket() ~= State.actualHour then return false end
+ if Fn.currentHourBucket() ~= State.actualHour then return false end
  for i = 2, #State.allServerIds do
   if tostring(State.allServerIds[i]) == serverId then return true end
  end
@@ -7060,7 +7831,7 @@ function Fn.fetchServerPage(cursor)
  if not decOk or type(data) ~= "table" or type(data.data) ~= "table" then return nil end
  return data
 end
-local function compareServerCandidate(a, b)
+function Fn.compareServerCandidate(a, b)
  if a.playing ~= b.playing then return a.playing < b.playing end
  if a.fps ~= b.fps then return a.fps > b.fps end
  return a.ping < b.ping
@@ -7111,7 +7882,7 @@ function Fn.findLowestServer(minPlayers, hopTokenCheck)
    State.minPublicServerPlayers = pageMinPlayers
    State.minPublicServerTick = os.clock()
   end
-  table.sort(pool, compareServerCandidate)
+  table.sort(pool, Fn.compareServerCandidate)
   if #pool > 0 then
    State.serverPoolFetchedAt = os.clock()
    State.serverPool = pool
@@ -7124,7 +7895,7 @@ function Fn.findLowestServer(minPlayers, hopTokenCheck)
  end
  return nil, nil, false, 0
 end
--- spts-v9 module: 15-ui-build - Rayfield UI window, 6-tab layout, Travel & Dashboard
+-- Section: 15-ui-build - Rayfield UI window, 6-tab layout, Travel & Dashboard
 function Fn.getGuiParent()
  if type(gethui) == "function" then
   local ok, hui = Fn.try("ui-build", gethui)
@@ -7244,11 +8015,15 @@ function Fn.buildMonsterDropdownSpec()
  end
  add("AutoBest", "Auto Best (Highest Output)")
  add("ActiveQuest", "Active Quest Monster")
+ local msFolder = Svc.Workspace:FindFirstChild("MonsterSpawns")
  for _, m in ipairs(Const.MONSTER_LIST) do
-  local info = Fn.getMonsterSpawnAttrs(m.id)
-  local tag = m.eventOnly and "Event" or ("T" .. tostring(info.id))
-  local lbl = ("%s [%s] (BT %s · FS %s · PP %s)"):format(info.name, tag, Fn.formatNum(info.btReq), Fn.formatNum(info.fsReq), Fn.formatNum(info.ppReq))
-  add(info.name, lbl)
+  local spawnOk = (not m.eventOnly) or (msFolder ~= nil and msFolder:FindFirstChild(tostring(m.id)) ~= nil)
+  if spawnOk or Cfg.selectedMonster == m.name or Cfg.selectedMonster == m.key then
+   local info = Fn.getMonsterSpawnAttrs(m.id)
+   local tag = m.eventOnly and "Event" or ("T" .. tostring(info.id))
+   local lbl = ("%s [%s] (BT %s · FS %s · PP %s)"):format(info.name, tag, Fn.formatNum(info.btReq), Fn.formatNum(info.fsReq), Fn.formatNum(info.ppReq))
+   add(info.name, lbl)
+  end
  end
  return { options = opts, keyToLabel = keyToLbl, labelToKey = lblToKey }
 end
@@ -7433,9 +8208,26 @@ do
    { key = "JP", label = "JP" },
   },
   upgradePartialMin = {
-   options = { "1K", "10K", "50K", "250K", "1M", "5M" },
+   options = { "1K", "10K", "50K", "250K", "1M", "5M", "2% of Tier", "5% of Tier", "10% of Tier" },
    keyToLabel = { [1000] = "1K", [10000] = "10K", [50000] = "50K", [250000] = "250K", [1000000] = "1M", [5000000] = "5M" },
+   pctToLabel = { [2] = "2% of Tier", [5] = "5% of Tier", [10] = "10% of Tier" },
    labelToKey = { ["1K"] = 1000, ["10K"] = 10000, ["50K"] = 50000, ["250K"] = 250000, ["1M"] = 1000000, ["5M"] = 5000000 },
+   labelToPct = { ["2% of Tier"] = 2, ["5% of Tier"] = 5, ["10% of Tier"] = 10 },
+  },
+  upgradePartialCd = {
+   options = { "None", "1 min", "5 min", "10 min" },
+   keyToLabel = { [0] = "None", [60] = "1 min", [300] = "5 min", [600] = "10 min" },
+   labelToKey = { ["None"] = 0, ["1 min"] = 60, ["5 min"] = 300, ["10 min"] = 600 },
+  },
+  upgradeMobCap = {
+   options = { "Unlimited", "x64", "x128", "x256", "x1,024", "x4,096" },
+   keyToLabel = { [0] = "Unlimited", [64] = "x64", [128] = "x128", [256] = "x256", [1024] = "x1,024", [4096] = "x4,096" },
+   labelToKey = { ["Unlimited"] = 0, ["x64"] = 64, ["x128"] = 128, ["x256"] = 256, ["x1,024"] = 1024, ["x4,096"] = 4096 },
+  },
+  upgradeReserve = {
+   options = { "None (0)", "100K", "500K", "1M", "5M", "10M" },
+   keyToLabel = { [0] = "None (0)", [100000] = "100K", [500000] = "500K", [1000000] = "1M", [5000000] = "5M", [10000000] = "10M" },
+   labelToKey = { ["None (0)"] = 0, ["100K"] = 100000, ["500K"] = 500000, ["1M"] = 1000000, ["5M"] = 5000000, ["10M"] = 10000000 },
   },
   claimFlags = {
    { key = "Main", label = "Main" },
@@ -7493,6 +8285,13 @@ do
    Fn.notifyUi("SPTS Hub", "Stopped all training, farming, and movement.", 3, "square")
   end,
  })
+ dashTab:CreateButton({
+  Name = "Dismiss / Stop Guardian",
+  Callback = function()
+   local _, msg = Fn.dismissGuardians()
+   Fn.notifyUi("Guardian", msg, 3, "shield")
+  end,
+ })
  dashTab:CreateSection("Automation Priority Order")
  dashTab:CreateParagraph({
   Title = "How Modes Yield",
@@ -7505,6 +8304,9 @@ do
   local guardTxt = (State.lastGuardianText ~= "") and State.lastGuardianText or (Fn.getGuardianStatusText() or "")
   local body = statusTxt .. "\n" .. statsLine
   if guardTxt ~= "" then body = body .. "\n" .. guardTxt end
+  if Cfg.autoUpgradeEnabled == true and (State.lastUpgradeProgressText or "") ~= "" then
+   body = body .. "\n" .. State.lastUpgradeProgressText
+  end
   Fn.setParagraphIfChanged(UI.statusPara, "lastDashboardStatusText", "Live Status", body)
  end
 
@@ -7532,10 +8334,12 @@ do
       Cfg.rangedSphereEnabled = false
       State.rangedSphereAtPerch = false
       Fn.stopSoulAttack()
+      Fn.onEnterBtTraining()
       Fn.syncAllGuiVisuals()
      elseif statKey == "FS" then
       Cfg.trainEnabled.PP = false
       Fn.stopMeditation()
+      if not Cfg.trainEnabled.BT then Fn.onLeaveBtTraining("FS") end
       Fn.syncAllGuiVisuals()
      elseif statKey == "PP" then
       Cfg.trainEnabled.FS = false
@@ -7544,13 +8348,15 @@ do
       State.rangedSphereAtPerch = false
       Fn.unequipFistWeights()
       Fn.unequipToolsIfHolding({ "Fist Training", "Fist Training2" })
+      if not Cfg.trainEnabled.BT then Fn.onLeaveBtTraining("PP") end
       Fn.syncAllGuiVisuals()
      end
      Fn.scanAllLocations()
      local _, _, root = Fn.getCharParts()
      if not State.customZonePos[statKey] and root then Fn.setPinnedPos(statKey, root.Position) end
     elseif statKey == "BT" then
-     Fn.clearRestIfIdle(); Fn.unequipChain()
+     local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+     Fn.onLeaveBtTraining(nextNonBt); Fn.clearRestIfIdle()
     elseif statKey == "PP" then
      Fn.clearRestIfIdle(); Fn.stopMeditation()
     elseif statKey == "FS" then
@@ -7597,6 +8403,9 @@ do
     Cfg.trainEnabled[spec.key] = val == true
     if Cfg.trainEnabled[spec.key] then
      Fn.cancelGoTo()
+     if not Cfg.trainEnabled.BT and (State.resting or State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight"))) then
+      Fn.onLeaveBtTraining(spec.key)
+     end
      if Cfg.trainEnabled.PP then
       Fn.notifyUi("Note", "PP Meditation pauses MS/JP gains while meditating.", 3.5, "info")
      end
@@ -7663,7 +8472,7 @@ do
  })
 
  trainTab:CreateSection("Multiplier Upgrades")
- local defaultTrainHint = "SmartAuto balances checked stats & main quest deficits (4x skew guard). Uses remaining price; enable Partial-Pay to spend tokens in batches immediately."
+ local defaultTrainHint = "SmartAuto balances checked stats & quests (4x skew guard). ActiveStat funnels tokens into your current training stat. Reserve pauses partial-pay to protect saved tokens."
  local pausedTrainHint = "Auto upgrade paused (legacy config): review SmartAuto Target Stats and re-enable."
  UI.autoUpgradeToggle = trainTab:CreateToggle({
   Name = "Auto Upgrade Multipliers",
@@ -7676,6 +8485,50 @@ do
    Fn.saveConfig()
   end,
  })
+ UI.upgradeModeDropdown = trainTab:CreateDropdown({
+  Name = "Upgrade Priority",
+  Options = { "SmartAuto", "ActiveStat", "BT", "FS", "PP", "MS", "JP" },
+  CurrentOption = { Cfg.upgradeMode or "SmartAuto" },
+  MultipleOptions = false,
+  Callback = function(opts)
+   if State.syncingGui or State.destroyed then return end
+   local picked = Fn.pickDropdownFirst(opts)
+   if type(picked) == "string" then
+    Cfg.upgradeMode = picked
+    Fn.saveConfig()
+   end
+  end,
+ })
+ UI.upgradeMobCapDropdown = trainTab:CreateDropdown({
+  Name = "MS/JP Max Multiplier",
+  Options = UI.optionMaps.upgradeMobCap.options,
+  CurrentOption = { UI.optionMaps.upgradeMobCap.keyToLabel[Cfg.upgradeMobMaxMult] or "Unlimited" },
+  MultipleOptions = false,
+  Callback = function(opts)
+   if State.syncingGui or State.destroyed then return end
+   local picked = Fn.pickDropdownFirst(opts)
+   local val = picked and UI.optionMaps.upgradeMobCap.labelToKey[picked]
+   if val ~= nil then
+    Cfg.upgradeMobMaxMult = val
+    Fn.saveConfig()
+   end
+  end,
+ })
+ UI.upgradeReserveDropdown = trainTab:CreateDropdown({
+  Name = "Token Reserve (Full-Tier Only)",
+  Options = UI.optionMaps.upgradeReserve.options,
+  CurrentOption = { UI.optionMaps.upgradeReserve.keyToLabel[Cfg.upgradeTokenReserve] or "None (0)" },
+  MultipleOptions = false,
+  Callback = function(opts)
+   if State.syncingGui or State.destroyed then return end
+   local picked = Fn.pickDropdownFirst(opts)
+   local val = picked and UI.optionMaps.upgradeReserve.labelToKey[picked]
+   if val ~= nil then
+    Cfg.upgradeTokenReserve = val
+    Fn.saveConfig()
+   end
+  end,
+ })
  UI.autoUpgradePartialToggle = trainTab:CreateToggle({
   Name = "Partial-Pay Upgrades (v1.41)",
   CurrentValue = Cfg.autoUpgradePartial == true,
@@ -7685,31 +8538,40 @@ do
    Fn.saveConfig()
   end,
  })
+ local initPartialLbl = UI.optionMaps.upgradePartialMin.pctToLabel[Cfg.autoUpgradePartialPct]
+  or UI.optionMaps.upgradePartialMin.keyToLabel[Cfg.autoUpgradePartialMinTokens]
+  or "50K"
  UI.upgradePartialMinDropdown = trainTab:CreateDropdown({
-  Name = "Partial-Pay Min Tokens",
+  Name = "Partial-Pay Threshold",
   Options = UI.optionMaps.upgradePartialMin.options,
-  CurrentOption = { UI.optionMaps.upgradePartialMin.keyToLabel[Cfg.autoUpgradePartialMinTokens] or "50K" },
+  CurrentOption = { initPartialLbl },
   MultipleOptions = false,
   Callback = function(opts)
    if State.syncingGui or State.destroyed then return end
    local picked = Fn.pickDropdownFirst(opts)
+   local pct = picked and UI.optionMaps.upgradePartialMin.labelToPct[picked]
    local val = picked and UI.optionMaps.upgradePartialMin.labelToKey[picked]
-   if val then
+   if pct then
+    Cfg.autoUpgradePartialPct = pct
+    Fn.saveConfig()
+   elseif val then
+    Cfg.autoUpgradePartialPct = 0
     Cfg.autoUpgradePartialMinTokens = val
     Fn.saveConfig()
    end
   end,
  })
- UI.upgradeModeDropdown = trainTab:CreateDropdown({
-  Name = "Upgrade Priority",
-  Options = { "SmartAuto", "BT", "FS", "PP", "MS", "JP" },
-  CurrentOption = { Cfg.upgradeMode or "SmartAuto" },
+ UI.upgradePartialCdDropdown = trainTab:CreateDropdown({
+  Name = "Partial-Pay Cooldown",
+  Options = UI.optionMaps.upgradePartialCd.options,
+  CurrentOption = { UI.optionMaps.upgradePartialCd.keyToLabel[Cfg.autoUpgradePartialCooldown] or "None" },
   MultipleOptions = false,
   Callback = function(opts)
    if State.syncingGui or State.destroyed then return end
    local picked = Fn.pickDropdownFirst(opts)
-   if type(picked) == "string" then
-    Cfg.upgradeMode = picked
+   local val = picked and UI.optionMaps.upgradePartialCd.labelToKey[picked]
+   if val ~= nil then
+    Cfg.autoUpgradePartialCooldown = val
     Fn.saveConfig()
    end
   end,
@@ -7767,7 +8629,7 @@ do
     Cfg.autoBasicQuests = false
     Cfg.autoDailyQuests = false
     Cfg.autoWeeklyQuests = false
-    Fn.unequipChain()
+    Fn.onLeaveBtTraining("Monster")
     Fn.stopMeditation()
     Fn.unequipToolsIfHolding({ "Push Up" })
     Fn.syncAllGuiVisuals()
@@ -7838,7 +8700,7 @@ do
     Cfg.autoBasicQuests = false
     Cfg.autoDailyQuests = false
     Cfg.autoWeeklyQuests = false
-    Fn.unequipChain()
+    Fn.onLeaveBtTraining("Sphere")
     Fn.stopSoulAttack()
     Fn.stopMeditation()
     Fn.unequipToolsIfHolding({ "Push Up" })
@@ -7901,7 +8763,10 @@ do
  })
  local function unequipUnusedAfterQuestStop()
   Fn.clearRestIfIdle()
-  if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipChain() end
+  if not Cfg.trainEnabled.BT and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then
+   local nextNonBt = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or (Cfg.trainEnabled.MS and "MS" or (Cfg.trainEnabled.JP and "JP" or (Cfg.monsterFarmEnabled and "Monster" or (Cfg.rangedSphereEnabled and "Sphere" or nil)))))
+   Fn.onLeaveBtTraining(nextNonBt)
+  end
   if not Cfg.trainEnabled.FS and not Cfg.rangedSphereEnabled and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipFistWeights() end
   if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP and not Cfg.autoBasicQuests and not Cfg.autoDailyQuests and not Cfg.autoWeeklyQuests then Fn.unequipWeights() end
  end
@@ -8150,8 +9015,11 @@ do
    gotoMap[lbl] = obj
   end
  end
+ local specNpcFolder = Svc.Workspace:FindFirstChild("SpecialNpcs")
  for _, sp in ipairs(Const.SPECIAL_LOCATIONS) do
-  addGoto(sp.name, { key = sp.key, label = sp.name, isSpecial = true })
+  if (not sp.optional) or (specNpcFolder ~= nil and specNpcFolder:FindFirstChild(sp.key) ~= nil) then
+   addGoto(sp.name, { key = sp.key, label = sp.name, isSpecial = true })
+  end
  end
  addGoto("Secluded Safe Zone", { key = "SecludedSafe", label = "Secluded Safe Zone", isSafe = true })
  addGoto("Pinned Position", { key = "Pinned", label = "Pinned Position", isPinned = true })
@@ -8219,7 +9087,7 @@ do
  })
  end
 end
--- spts-v9 module: 16-player-intel - rank, weight-model and training-zone classifiers, player metadata
+-- Section: 16-player-intel - rank, weight-model and training-zone classifiers, player metadata
 function Fn.hasDrawing()
  local t = type(Drawing)
  return (t == "table" or t == "userdata") and type(Drawing.new) == "function"
@@ -8411,12 +9279,178 @@ function Fn.buildActivityCues(flags, maxCount)
  if f.repNeg then add("Rep-") end
  return tags, table.concat(tags, " · ")
 end
+function Fn.mapLeaderboardBoardToStat(boardTag)
+ if type(boardTag) ~= "string" then return nil, nil end
+ local up = string.upper(string.match(boardTag, "^%s*(.-)%s*$") or "")
+ if up == "TP" then return "TP", "TP" end
+ if up == "BT" then return "BT", "BT" end
+ if up == "FS" then return "FS", "FS" end
+ if up == "PP" then return "PP", "PP" end
+ if up == "F2P" or up == "F2P_TP" then return "F2P_TP", "TP" end
+ if up == "F2P_BT" then return "F2P_BT", "BT" end
+ if up == "F2P_FS" then return "F2P_FS", "FS" end
+ if up == "F2P_PP" then return "F2P_PP", "PP" end
+ return nil, nil
+end
+function Fn.getLeaderboardPageAndIndex(rank)
+ local r = math.floor(tonumber(rank) or 0)
+ if r < 1 or r > 1000 then return nil, nil end
+ return math.floor((r - 1) / 100) + 1, ((r - 1) % 100) + 1
+end
+function Fn.applyLeaderboardStatToEstimates(est, statKey, val)
+ local e = (type(est) == "table") and est or {}
+ local v = tonumber(val)
+ if not v or v <= 0 or v >= math.huge then return e end
+ if statKey == "BT" then
+  e.BT = math.max(tonumber(e.BT) or 0, v)
+  e.exactBT = math.max(tonumber(e.exactBT) or 0, v)
+ elseif statKey == "FS" then
+  e.FS = math.max(tonumber(e.FS) or 0, v)
+  e.exactFS = math.max(tonumber(e.exactFS) or 0, v)
+ elseif statKey == "PP" then
+  e.PP = math.max(tonumber(e.PP) or 0, v)
+  e.exactPP = math.max(tonumber(e.exactPP) or 0, v)
+ elseif statKey == "TP" then
+  e.TP = math.max(tonumber(e.TP) or 0, v)
+  e.exactTP = math.max(tonumber(e.exactTP) or 0, v)
+ end
+ local sumFloor = (tonumber(e.BT) or 0) + (tonumber(e.FS) or 0) + (tonumber(e.PP) or 0) + (tonumber(e.MS) or 0) + (tonumber(e.JP) or 0)
+ e.TP = math.max(tonumber(e.TP) or 0, sumFloor)
+ return e
+end
+function Fn.ensureLeaderboardListener()
+ if Conn.boardPageConn or State.destroyed then return end
+ local re = Svc.ReplicatedStorage and Svc.ReplicatedStorage:FindFirstChild("RemoteEvent")
+ if not re or not re:IsA("RemoteEvent") then return end
+ Conn.boardPageConn = re.OnClientEvent:Connect(function(p)
+  if State.destroyed or type(p) ~= "table" then return end
+  if p[1] ~= "BoardPage" or type(p[2]) ~= "string" or type(p[3]) ~= "number" or type(p[4]) ~= "table" then return end
+  local boardKey = p[2]
+  local page = math.floor(p[3])
+  local rows = p[4]
+  State.lbPages = type(State.lbPages) == "table" and State.lbPages or {}
+  State.lbPages[boardKey] = type(State.lbPages[boardKey]) == "table" and State.lbPages[boardKey] or {}
+  State.lbPages[boardKey][page] = { rows = rows, at = os.clock() }
+  local _, statKey = Fn.mapLeaderboardBoardToStat(boardKey)
+  if statKey then
+   State.lbByName = type(State.lbByName) == "table" and State.lbByName or {}
+   for _, row in ipairs(rows) do
+    if type(row) == "table" and type(row[1]) == "string" and tonumber(row[2]) then
+     local nm = row[1]
+     local v = tonumber(row[2])
+     if v and v > 0 and v < math.huge and not string.match(nm, "^%?+$") then
+      local low = string.lower(nm)
+      local bucket = State.lbByName[low]
+      if not bucket then bucket = {}; State.lbByName[low] = bucket end
+      bucket[statKey] = math.max(bucket[statKey] or 0, v)
+     end
+    end
+   end
+  end
+ end)
+end
+function Fn.refreshLeaderboardPage1(now)
+ local t = tonumber(now) or os.clock()
+ if (State.lbPage1Tick or 0) > 0 and (t - State.lbPage1Tick) < 60 then return end
+ State.lbPage1Tick = t
+ local lb = Svc.Workspace and Svc.Workspace:FindFirstChild("Leaderboards")
+ if not lb then return end
+ local specs = {
+  { part = "TotalPowerLeaderBoardPart", sf = "ScrollingFrame", key = "TP", stat = "TP" },
+  { part = "BodyToughnessLeaderBoardPart", sf = "ScrollingFrame", key = "BT", stat = "BT" },
+  { part = "FistStrengthLeaderBoardPart", sf = "ScrollingFrame", key = "FS", stat = "FS" },
+  { part = "PsychicPowerLeaderBoardPart", sf = "ScrollingFrame", key = "PP", stat = "PP" },
+  { part = "FreeToPlayLeaderBoardPart", sf = "ScrollingFrame", key = "F2P_TP", stat = "TP" },
+  { part = "FreeToPlayLeaderBoardPart", sf = "ScrollingFrame_FS", key = "F2P_FS", stat = "FS" },
+  { part = "FreeToPlayLeaderBoardPart", sf = "ScrollingFrame_BT", key = "F2P_BT", stat = "BT" },
+  { part = "FreeToPlayLeaderBoardPart", sf = "ScrollingFrame_PP", key = "F2P_PP", stat = "PP" },
+ }
+ State.lbPage1Cache = type(State.lbPage1Cache) == "table" and State.lbPage1Cache or {}
+ State.lbByName = type(State.lbByName) == "table" and State.lbByName or {}
+ for _, sp in ipairs(specs) do
+  local part = lb:FindFirstChild(sp.part)
+  local sg = part and part:FindFirstChildOfClass("SurfaceGui")
+  local sf = sg and sg:FindFirstChild(sp.sf)
+  if sf then
+   local arr = State.lbPage1Cache[sp.key]
+   if not arr then arr = {}; State.lbPage1Cache[sp.key] = arr end
+   for i = 1, 100 do
+    local sObj = sf:FindFirstChild("Score" .. i)
+    if sObj then
+     local v = tonumber(sObj:GetAttribute("NumRaw"))
+     if (not v or v <= 0) and sObj:IsA("TextLabel") then
+      v = Fn.parseStatText(sObj.Text)
+     end
+     if v and v > 0 and v < math.huge then
+      arr[i] = v
+      local nObj = sf:FindFirstChild("Name" .. i)
+      if nObj and nObj:IsA("TextLabel") then
+       local nm = string.match(nObj.Text, "^%d+%)%s+(.+)$")
+       if nm and nm ~= "" and not string.match(nm, "^%?+$") then
+        local low = string.lower(nm)
+        local bucket = State.lbByName[low]
+        if not bucket then bucket = {}; State.lbByName[low] = bucket end
+        bucket[sp.stat] = math.max(bucket[sp.stat] or 0, v)
+       end
+      end
+     end
+    end
+   end
+  end
+ end
+end
+function Fn.refreshEspLeaderboards()
+ State.lbPages = {}
+ State.lbAskedAt = {}
+ State.lbPage1Tick = 0
+ State.lbPage1Cache = {}
+ if type(State.espEntries) == "table" then
+  for _, ent in pairs(State.espEntries) do
+   if type(ent) == "table" then ent.lastLbCheck = 0 end
+  end
+ end
+ Fn.refreshLeaderboardPage1(os.clock())
+end
+function Fn.lookupLeaderboardRankStat(boardKey, rank, now)
+ local t = tonumber(now) or os.clock()
+ Fn.ensureLeaderboardListener()
+ Fn.refreshLeaderboardPage1(t)
+ local page, idx = Fn.getLeaderboardPageAndIndex(rank)
+ if not page then return nil end
+ if page == 1 then
+  local p1 = State.lbPage1Cache and State.lbPage1Cache[boardKey]
+  local v = p1 and tonumber(p1[idx]) or nil
+  if v and v > 0 and v < math.huge then return v end
+  return nil
+ end
+ local cached = State.lbPages and State.lbPages[boardKey] and State.lbPages[boardKey][page]
+ local staleVal = nil
+ if cached and type(cached.rows) == "table" and type(cached.rows[idx]) == "table" then
+  local cv = tonumber(cached.rows[idx][2])
+  if cv and cv > 0 and cv < math.huge then
+   if (t - (cached.at or 0)) <= 300 then return cv end
+   staleVal = cv
+  end
+ end
+ State.lbAskedAt = type(State.lbAskedAt) == "table" and State.lbAskedAt or {}
+ local askKey = tostring(boardKey) .. ":" .. tostring(page)
+ local lastAsk = tonumber(State.lbAskedAt[askKey]) or 0
+ if (t - lastAsk) >= 15.0 and (t - (State.lbLastReqTick or 0)) >= 0.4 then
+  State.lbAskedAt[askKey] = t
+  State.lbLastReqTick = t
+  Fn.fireRemote({ "BoardPage_Request", boardKey, page })
+ end
+ return staleVal
+end
 function Fn.buildPlayerEstText(estStats, mem)
  local es = (type(estStats) == "table") and estStats or {}
  local m = (type(mem) == "table") and mem or {}
  local parts = {}
+ local exactTP = tonumber(es.exactTP) or 0
  local tp = tonumber(es.TP) or 0
- if tp > 0 then
+ if exactTP > 0 and exactTP >= tp then
+  table.insert(parts, "TP:" .. Fn.formatCompactStat(exactTP))
+ elseif tp > 0 then
   table.insert(parts, "TP:" .. Fn.formatCompactStat(tp) .. "+")
  end
  local exactPP = tonumber(es.exactPP) or 0
@@ -8428,16 +9462,22 @@ function Fn.buildPlayerEstText(estStats, mem)
  elseif type(m.auras) == "table" and m.auras.PP then
   table.insert(parts, "PP Aura")
  end
+ local exactFS = tonumber(es.exactFS) or 0
  local fs = tonumber(es.FS) or tonumber(m.maxFS) or 0
- if m.fsBallTier == "Black" and fs <= 1e18 then
+ if exactFS > 0 and exactFS >= fs then
+  table.insert(parts, "FS:" .. Fn.formatCompactStat(exactFS))
+ elseif m.fsBallTier == "Black" and fs <= 1e18 then
   table.insert(parts, "FS:>>100Qa")
  elseif m.fsBallTier == "White" and fs <= 1e17 then
   table.insert(parts, "FS:100Qa+")
  elseif fs > 0 then
   table.insert(parts, "FS:" .. Fn.formatCompactStat(fs) .. "+")
  end
+ local exactBT = tonumber(es.exactBT) or 0
  local bt = tonumber(es.BT) or tonumber(m.maxBT) or 0
- if bt > 0 then
+ if exactBT > 0 and exactBT >= bt then
+  table.insert(parts, "BT:" .. Fn.formatCompactStat(exactBT))
+ elseif bt > 0 then
   table.insert(parts, "BT:" .. Fn.formatCompactStat(bt) .. "+")
  end
  local msStat = tonumber(es.MS) or tonumber(m.maxMSStat) or 0
@@ -8999,11 +10039,47 @@ function Fn.getPlayerRankInfo(plr, char)
    if jp > 50 and jp > mem.maxJP then mem.maxJP = jp end
   end
  end
+ local nowLb = os.clock()
+ Fn.ensureLeaderboardListener()
+ Fn.refreshLeaderboardPage1(nowLb)
+ local worldRank = tonumber(plr:GetAttribute("WorldRank")) or 0
+ local ctBoard = plr:GetAttribute("ChatTagBoard")
+ local ctRank = tonumber(plr:GetAttribute("ChatTagRank")) or 0
+ local lbEst = {
+  BT = mem.maxBT,
+  FS = mem.maxFS,
+  PP = mem.maxPP,
+  MS = mem.maxMSStat or 0,
+  JP = mem.maxJPStat or 0,
+  TP = 0,
+  exactBT = mem.lbBT or 0,
+  exactFS = mem.lbFS or 0,
+  exactPP = math.max(mem.exactPP or 0, mem.lbPP or 0),
+  exactTP = mem.lbTP or 0,
+ }
+ local byName = State.lbByName and State.lbByName[string.lower(plr.Name)]
+ if type(byName) == "table" then
+  for _, sk in ipairs({ "BT", "FS", "PP", "TP" }) do
+   if byName[sk] then Fn.applyLeaderboardStatToEstimates(lbEst, sk, byName[sk]) end
+  end
+ end
+ if worldRank >= 1 and worldRank <= 1000 then
+  local tpVal = Fn.lookupLeaderboardRankStat("TP", worldRank, nowLb)
+  if tpVal then Fn.applyLeaderboardStatToEstimates(lbEst, "TP", tpVal) end
+ end
+ local lbKey, lbStatKey = Fn.mapLeaderboardBoardToStat(ctBoard)
+ if lbKey and lbStatKey and ctRank >= 1 and ctRank <= 1000 then
+  local bVal = Fn.lookupLeaderboardRankStat(lbKey, ctRank, nowLb)
+  if bVal then Fn.applyLeaderboardStatToEstimates(lbEst, lbStatKey, bVal) end
+ end
+ if lbEst.exactBT > 0 then mem.lbBT = lbEst.exactBT; if lbEst.exactBT > mem.maxBT then mem.maxBT = lbEst.exactBT end end
+ if lbEst.exactFS > 0 then mem.lbFS = lbEst.exactFS; if lbEst.exactFS > mem.maxFS then mem.maxFS = lbEst.exactFS end end
+ if lbEst.exactPP > 0 then mem.lbPP = lbEst.exactPP; if lbEst.exactPP > mem.maxPP then mem.maxPP = lbEst.exactPP end end
+ if lbEst.exactTP > 0 then mem.lbTP = lbEst.exactTP end
  local effectiveRank = math.max(directRealRank or 0, apparentRank or 0, mem.maxApparentRank or 0)
  local rankTpFloor = Fn.getRankTpFloor(effectiveRank, reqs)
- local estTP = math.max(rankTpFloor, mem.maxBT + mem.maxFS + mem.maxPP + (mem.maxMSStat or 0) + (mem.maxJPStat or 0))
- local knownStatFloor = mem.maxPP + mem.maxFS + mem.maxBT
- local worldRank = tonumber(plr:GetAttribute("WorldRank")) or 0
+ local estTP = math.max(rankTpFloor, lbEst.TP or 0, mem.maxBT + mem.maxFS + mem.maxPP + (mem.maxMSStat or 0) + (mem.maxJPStat or 0))
+ local knownStatFloor = math.max(mem.maxPP + mem.maxFS + mem.maxBT, lbEst.exactTP or 0)
  local appReqAbove = (apparentRank and reqs[apparentRank]) or nil
  local hiddenPower = (apparentRank ~= nil and appReqAbove ~= nil and knownStatFloor > (appReqAbove * 100))
   or (apparentRank ~= nil and apparentRank <= 9 and (mem.btChainsEquipped or mem.fsWeightsEquipped or mem.fsBallTier ~= nil))
@@ -9044,7 +10120,10 @@ function Fn.getPlayerRankInfo(plr, char)
   MS = mem.maxMSStat or 0,
   JP = mem.maxJPStat or 0,
   TP = estTP,
-  exactPP = if (mem.exactPP or 0) > 0 then mem.exactPP else nil,
+  exactBT = if (lbEst.exactBT or 0) > 0 then lbEst.exactBT else nil,
+  exactFS = if (lbEst.exactFS or 0) > 0 then lbEst.exactFS else nil,
+  exactPP = if (lbEst.exactPP or 0) > 0 then lbEst.exactPP else nil,
+  exactTP = if (lbEst.exactTP or 0) > 0 then lbEst.exactTP else nil,
  }
  local activityTags, activityText = Fn.buildActivityCues({
   isMod = isMod or mem.isMod,
@@ -9079,7 +10158,7 @@ function Fn.getPlayerRankInfo(plr, char)
   estText = estText,
  }
 end
--- spts-v9 module: 17-esp - ESP resources, ghost rigs, render loop and radar summary
+-- Section: 17-esp - ESP resources, ghost rigs, render loop and radar summary
 function Fn.getCachedEspMeta(plr, char, allowRefresh)
  local now = os.clock()
  local cached = State.espMetaCache[plr]
@@ -9610,6 +10689,30 @@ function Fn.updateEspRender()
   if not activePlayers[plr] then Fn.removeEspForPlayer(plr) end
  end
 end
+function Fn.evaluateThreatTrigger(mode, modCount, lethalCount, lastAlertAt, lastHopAt, now)
+ if mode == "Off" or not mode then return "none" end
+ local mods = tonumber(modCount) or 0
+ local lethals = tonumber(lethalCount) or 0
+ local t = tonumber(now) or 0
+ if mode == "HopMod" and mods > 0 and (t - (tonumber(lastHopAt) or 0)) >= 30 then return "hop" end
+ if mode == "HopModLethal" and (mods > 0 or lethals > 0) and (t - (tonumber(lastHopAt) or 0)) >= 30 then return "hop" end
+ if (mods > 0 or lethals > 0) and (t - (tonumber(lastAlertAt) or 0)) >= 60 then return "alert" end
+ return "none"
+end
+function Fn.getEspThreatCounts()
+ local myStats = Fn.getLocalCombatStats()
+ local modCount, lethalCount = 0, 0
+ for _, plr in ipairs(Svc.Players:GetPlayers()) do
+  if plr ~= LocalPlayer then
+   local isInvis, rInfo, statusText = Fn.getCachedEspMeta(plr, plr.Character)
+   local isHostile = Fn.isHostilePlayer(statusText, rInfo.reputation)
+   local threat = Fn.computePlayerThreat(myStats, rInfo.estStats, rInfo.isMod, isHostile, isInvis, rInfo.isDisguised)
+   if rInfo.isMod then modCount = modCount + 1 end
+   if threat.tier == "LETHAL" then lethalCount = lethalCount + 1 end
+  end
+ end
+ return modCount, lethalCount
+end
 function Fn.buildEspRadarSummary()
  local _, _, myRoot = Fn.getCharParts()
  local myStats = Fn.getLocalCombatStats()
@@ -9684,6 +10787,11 @@ if not State.destroyed and UI.tabs and UI.tabs.TravelEsp then
   options = { "Threat Priority", "Nearest Distance", "High+ Threats Only" },
   keyToLabel = { Threat = "Threat Priority", Dist = "Nearest Distance", HighOnly = "High+ Threats Only" },
   labelToKey = { ["Threat Priority"] = "Threat", ["Nearest Distance"] = "Dist", ["High+ Threats Only"] = "HighOnly" },
+ }
+ UI.optionMaps.threatAction = {
+  options = { "Off", "Alert Only", "Auto-Hop on MOD", "Auto-Hop on MOD + LETHAL" },
+  keyToLabel = { Off = "Off", Alert = "Alert Only", HopMod = "Auto-Hop on MOD", HopModLethal = "Auto-Hop on MOD + LETHAL" },
+  labelToKey = { ["Off"] = "Off", ["Alert Only"] = "Alert", ["Auto-Hop on MOD"] = "HopMod", ["Auto-Hop on MOD + LETHAL"] = "HopModLethal" },
  }
  travelTab:CreateSection("Player ESP")
  UI.espToggle = travelTab:CreateToggle({
@@ -9762,6 +10870,25 @@ if not State.destroyed and UI.tabs and UI.tabs.TravelEsp then
   end,
  })
  travelTab:CreateSection("Live Player Radar")
+ local taSpec = UI.optionMaps.threatAction
+ UI.threatActionDropdown = travelTab:CreateDropdown({
+  Name = "Threat Safety Action",
+  Options = taSpec.options,
+  CurrentOption = { taSpec.keyToLabel[Cfg.threatAction] or taSpec.options[1] },
+  MultipleOptions = false,
+  Callback = function(opts)
+   if State.syncingGui or State.destroyed then return end
+   local key = taSpec.labelToKey[Fn.pickDropdownFirst(opts)]
+   if key then Cfg.threatAction = key; Fn.saveConfig() end
+  end,
+ })
+ travelTab:CreateButton({
+  Name = "Refresh ESP Leaderboards",
+  Callback = function()
+   Fn.refreshEspLeaderboards()
+   Fn.notifyUi("ESP Leaderboards", "Cache cleared; refreshing live ranks.", 3, "refresh-cw")
+  end,
+ })
  local initBody, initHdr = Fn.buildEspRadarSummary()
  UI.espRadarPara = travelTab:CreateParagraph({
   Title = initHdr,
@@ -9769,7 +10896,7 @@ if not State.destroyed and UI.tabs and UI.tabs.TravelEsp then
  })
  State.lastEspRadarText = initHdr .. "\n" .. initBody
 end
--- spts-v9 module: 18-runtime-services - low-graphics, anti-AFK, drag and cleanup wiring
+-- Section: 18-runtime-services - low-graphics, anti-AFK, drag and cleanup wiring
 function Fn.applyLowGfx(enable)
  local lighting = Svc.Lighting
  if enable then
@@ -10380,7 +11507,7 @@ if not State.destroyed and UI.tabs and UI.tabs.Settings then
   end,
  })
 end
--- spts-v9 module: 19-lifecycle-and-hop - cleanup, rejoin, disconnect handling, prompt hook, server hop, character respawn reset
+-- Section: 19-lifecycle-and-hop - cleanup, rejoin, disconnect handling, prompt hook, server hop, character respawn reset
 function Fn.cleanup(keepReexec)
  if State.destroyed then return end
  State.destroyed = true
@@ -10846,6 +11973,10 @@ function Fn.handleCharacterAdded()
  State.groundRayCache = nil
  State.chainEquipped = false
  State.activeChainTier = 0
+ State.lastChainReequipTick = 0
+ State.chainMismatchCount = 0
+ State.lastRespawnTick = os.clock()
+ State.lastActiveTrainStat = nil
  State.weightsEquipped = false
  State.activeWeightTier = 0
  State.weightCapTier = 24
@@ -10920,7 +12051,17 @@ function Fn.handleCharacterAdded()
   if not State.destroyed and Cfg.antiAfkEnabled then Fn.applyAntiAfkState(true) end end)
 end
 Conn.charConn = LocalPlayer.CharacterAdded:Connect(Fn.handleCharacterAdded)
--- spts-v9 module: 20-heartbeat - heartbeat state machine, periodic maintenance and training dispatch
+-- Section: 20-heartbeat - heartbeat state machine, periodic maintenance and training dispatch
+function Fn.syncActiveStatTransition(nextStat)
+ local prev = State.lastActiveTrainStat
+ if prev == nextStat then return end
+ State.lastActiveTrainStat = nextStat
+ if prev == "BT" and nextStat ~= "BT" then
+  Fn.onLeaveBtTraining(nextStat)
+ elseif prev ~= "BT" and nextStat == "BT" then
+  Fn.onEnterBtTraining()
+ end
+end
 function Fn.runStationaryTraining(opts, now, char, hum, root, msVal, jpVal, fsVal)
   opts = opts or {}
   local allowBT = opts.allowBT == true
@@ -10939,6 +12080,9 @@ function Fn.runStationaryTraining(opts, now, char, hum, root, msVal, jpVal, fsVa
   local wantFS = allowFS or (State.resting and Cfg.restTrainStat == "FS")
   local wantPP = allowPP or (State.resting and Cfg.restTrainStat == "PP")
   local holdingBTWeight = allowBT and (btChainTier > 0) and Cfg.autoEquipChain and (Fn.findTool("BTWeight") ~= nil)
+  if not holdingBTWeight and (State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight"))) then
+   Fn.unequipChain(true)
+  end
   local pushUpBT = allowBT and (not holdingBTWeight) and (btAtPinned or not btHasArea)
   if holdingBTWeight then
    Fn.setFlightState(false, now)
@@ -11110,7 +12254,24 @@ function Fn.heartbeatPeriodic(now)
    local tok = Fn.getExtraStat({ "Token", "Tokens" })
    local sh = Fn.getExtraStat({ "Shards", "Shard" })
    local ovBody = ("Active: %s\nTokens: %s · Shards: %s · Players: %d"):format(actLine, Fn.formatNum(tok), Fn.formatNum(sh), #Svc.Players:GetPlayers())
+   local nrLine = Fn.getNextRankSummary and Fn.getNextRankSummary() or nil
+   if nrLine and nrLine ~= "" then ovBody = ovBody .. "\n" .. nrLine end
+   local evInfo = Fn.getActiveEventInfo and Fn.getActiveEventInfo() or nil
+   if evInfo and evInfo.active and evInfo.label then ovBody = ovBody .. "\nEvent: " .. evInfo.label end
+   if State.dynamicContentNotice and State.dynamicContentNotice ~= "" then ovBody = ovBody .. "\nNew Content: " .. State.dynamicContentNotice end
    Fn.setParagraphIfChanged(UI.overviewPara, "lastOverviewText", "Session Summary", ovBody)
+  end
+  if Cfg.threatAction and Cfg.threatAction ~= "Off" and not State.hopping and Fn.getEspThreatCounts and Fn.evaluateThreatTrigger then
+   local mCnt, lCnt = Fn.getEspThreatCounts()
+   local tAct = Fn.evaluateThreatTrigger(Cfg.threatAction, mCnt, lCnt, State.lastThreatAlertTick, State.lastThreatHopTick, now)
+   if tAct == "alert" then
+    State.lastThreatAlertTick = now
+    if Fn.notifyUi then Fn.notifyUi("Threat Alert", ("Detected %d MOD · %d LETHAL player(s) in server."):format(mCnt, lCnt), 5, "alert-triangle") end
+   elseif tAct == "hop" then
+    State.lastThreatHopTick = now
+    if Fn.notifyUi then Fn.notifyUi("Threat Auto-Hop", ("Hopping (%d MOD · %d LETHAL detected)."):format(mCnt, lCnt), 4, "shield-alert") end
+    if Fn.startServerHop then Fn.startServerHop(false) end
+   end
   end
  end
  if (now - State.lastShardScanTick) >= 5.0 then Fn.refreshLiveShardPacks() end
@@ -11187,11 +12348,21 @@ function Fn.heartbeatPeriodic(now)
   State.maintBusy.upgrade = true
   task.spawn(function()
    local okU, reason = Fn.try("upgrade", Fn.tryAutoUpgrade)
+   local _, _, progLine = Fn.getUpgradeTargetPreview()
+   local newProg = progLine or ""
+   if newProg ~= (State.lastUpgradeProgressText or "") then
+    State.lastUpgradeProgressText = newProg
+    if UI.updateDashboard then UI.updateDashboard() end
+   end
    if okU and UI.trainHintPara and reason then
-    Fn.setParagraphIfChanged(UI.trainHintPara, "lastUpgradeHintText", "Upgrade Guidance", ("Priority: %s · BT rests <25%% -> 95%%."):format(reason))
+    local hint = ("Priority: %s%s"):format(reason, newProg ~= "" and ("\n" .. newProg) or "")
+    Fn.setParagraphIfChanged(UI.trainHintPara, "lastUpgradeHintText", "Upgrade Guidance", hint)
    end
    State.maintBusy.upgrade = false
   end)
+ elseif not Cfg.autoUpgradeEnabled and (State.lastUpgradeProgressText or "") ~= "" then
+  State.lastUpgradeProgressText = ""
+  if UI.updateDashboard then UI.updateDashboard() end
  end
 end
 function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
@@ -11235,6 +12406,8 @@ function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
   btUnchained = (bPos ~= nil) and (bChain == 0)
  end
  local primary, needMS, needJP = Fn.pickMainQuestStep(deficits, { BT = btVal, FS = fsVal, PP = ppVal, MS = msVal, JP = jpVal }, btUnchained)
+ State.activeTrainStat = primary or (needMS and "MS" or (needJP and "JP" or nil))
+ Fn.syncActiveStatTransition(State.activeTrainStat)
  local needBT = (primary == "BT")
  local needFS = (primary == "FS")
  local needPP = (primary == "PP")
@@ -11242,7 +12415,7 @@ function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
  if not State.resting then
   if primary == "BT" then
    local isChainedBT = State.chainEquipped or (State.btCurrentPick and (State.btCurrentPick.chain or 0) > 0)
-   local lethalBT = (State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn
+   local lethalBT = isChainedBT and Fn.isBtChainedRetreatLethal(State.zoneArrivalTick, now, hpRatio, hpDrop1s, recentDangerWarn) or ((State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn)
    if isChainedBT and (hpRatio < 0.45 or (hpDrop1s >= 0.12 and hpRatio < 0.70) or hpDrop1s >= 0.22) then
     Fn.triggerEmergencyRetreat(lethalBT and "Lethal Chained BT" or "Chained BT Drain", "BT", btVal, lethalBT)
    elseif not isChainedBT and (hpRatio < 0.30 or (hpDrop1s >= 0.18 and hpRatio < 0.50) or hpDrop1s >= 0.25) then
@@ -11255,7 +12428,10 @@ function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
   State.resting = false
   State.retreatReason = nil
   State.retreatLiftY = nil
+  State.hpSamples = {}
   if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP then Fn.unequipWeights() end
+  if not Cfg.trainEnabled.FS then Fn.unequipFistWeights() end
+  if not Cfg.trainEnabled.PP then Fn.stopMeditation() end
  end
  local focusMq = (primary and deficits[primary]) or (needMS and deficits.MS) or deficits.JP
  local progTag = focusMq and (" " .. Fn.formatNum(focusMq.current) .. "/" .. Fn.formatNum(focusMq.target)) or ""
@@ -11283,7 +12459,7 @@ function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
  end
  if needBT then
   local zoneName, targetPos, _, chainTier, _, zonePart, needsPad = Fn.resolveStatZone("BT", "AutoChain")
-  if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; Fn.unequipChain() end
+  if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; State.hpSamples = {}; Fn.unequipChain(true) end
   local parPP = (deficits.PP ~= nil) and (not needMS) and (not needJP) and (targetPos ~= nil) and (chainTier == 0)
   local parFS = (deficits.FS ~= nil) and (not parPP) and (targetPos ~= nil) and (chainTier == 0)
   local actTag = "BT" .. (parPP and "+PP" or (parFS and "+FS" or ""))
@@ -11312,6 +12488,7 @@ function Fn.heartbeatBasicQuests(now, char, hum, root, hpPct)
    and (Fn.getBestFistWeightTier(fsVal) > 0) and (Fn.findTool("Fist Training2") ~= nil) and Fn.isFlightUnlocked()
   local actTag = fmtSide("FS")
   if isFsWeightSky then
+   if State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight")) then Fn.unequipChain(true) end
    Fn.clearZonePad(); Fn.clearFloatMover(hum, root)
    State.fsWeightFlightActive = true
    local arrived, flyNote = Fn.stepNativeFlightTowards(char, hum, root, Fn.getFsWeightSafePos(), 24, now)
@@ -11464,6 +12641,8 @@ function Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpD
   btUnchained = (bPos ~= nil) and (bChain == 0)
  end
  local primary, needMS, needJP = Fn.pickDailyWeeklyStep(deficits, { BT = btVal, FS = fsVal, PP = ppVal, MS = msVal, JP = jpVal }, btUnchained, Cfg.dwSkipHard and 500 or nil)
+ State.activeTrainStat = primary or (needMS and "MS" or (needJP and "JP" or nil))
+ Fn.syncActiveStatTransition(State.activeTrainStat)
  if not primary and not needMS and not needJP then
   if deficits.MK then
    local mkTier = Fn.pickFastestKillMonsterTier(btVal, fsVal, ppVal, Fn.getEffectiveMainQuestNo(), Cfg.monsterAttackMode)
@@ -11520,7 +12699,7 @@ function Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpD
  if not State.resting then
   if primary == "BT" then
    local isChainedBT = State.chainEquipped or (State.btCurrentPick and (State.btCurrentPick.chain or 0) > 0)
-   local lethalBT = (State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn
+   local lethalBT = isChainedBT and Fn.isBtChainedRetreatLethal(State.zoneArrivalTick, now, hpRatio, hpDrop1s, recentDangerWarn) or ((State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn)
    if isChainedBT and (hpRatio < 0.45 or (hpDrop1s >= 0.12 and hpRatio < 0.70) or hpDrop1s >= 0.22) then
     Fn.triggerEmergencyRetreat(lethalBT and "Lethal Chained BT" or "Chained BT Drain", "BT", btVal, lethalBT)
    elseif not isChainedBT and (hpRatio < 0.30 or (hpDrop1s >= 0.18 and hpRatio < 0.50) or hpDrop1s >= 0.25) then
@@ -11533,7 +12712,10 @@ function Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpD
   State.resting = false
   State.retreatReason = nil
   State.retreatLiftY = nil
+  State.hpSamples = {}
   if not needMS and not needJP and not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP then Fn.unequipWeights() end
+  if primary ~= "FS" and not Cfg.trainEnabled.FS then Fn.unequipFistWeights() end
+  if primary ~= "PP" and not Cfg.trainEnabled.PP then Fn.stopMeditation() end
  end
  if State.resting then
   local hoverSafe = Fn.isFlightUnlocked()
@@ -11552,7 +12734,7 @@ function Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpD
  end
  if primary == "BT" then
   local zoneName, targetPos, _, chainTier, _, zonePart, needsPad = Fn.resolveStatZone("BT", "AutoChain")
-  if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; Fn.unequipChain() end
+  if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; State.hpSamples = {}; Fn.unequipChain(true) end
   local parPP = (deficits.PP ~= nil) and (not needMS) and (not needJP) and (targetPos ~= nil) and (chainTier == 0)
   local parFS = (deficits.FS ~= nil) and (not parPP) and (targetPos ~= nil) and (chainTier == 0)
   local actTag = fmtSide("BT" .. (parPP and "+PP" or (parFS and "+FS" or "")))
@@ -11580,6 +12762,7 @@ function Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpD
    and (Fn.getBestFistWeightTier(fsVal) > 0) and (Fn.findTool("Fist Training2") ~= nil) and Fn.isFlightUnlocked()
   local actTag = fmtSide("FS")
   if isFsWeightSky then
+   if State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight")) then Fn.unequipChain(true) end
    Fn.clearZonePad(); Fn.clearFloatMover(hum, root)
    State.fsWeightFlightActive = true
    local arrived, flyNote = Fn.stepNativeFlightTowards(char, hum, root, Fn.getFsWeightSafePos(), 24, now)
@@ -11640,6 +12823,16 @@ local function heartbeatBody()
    Fn.formatNum(btVal), Fn.formatNum(fsVal), Fn.formatNum(ppVal), Fn.formatNum(msVal), Fn.formatNum(jpVal) )
  local guardTxt = Fn.getGuardianStatusText() or ""
  if statsTxt ~= State.lastStatsText or guardTxt ~= State.lastGuardianText then
+  if guardTxt ~= State.lastGuardianText then
+   if State.lastGuardianAlertText ~= nil and guardTxt ~= State.lastGuardianAlertText then
+    local gMsg = (guardTxt ~= "") and guardTxt or "No active Guardian"
+    if Fn.notifyUi then Fn.notifyUi("Guardian Changed", gMsg, 4, "shield") end
+    if Cfg.guardianAlerts == true and type(Cfg.webhookUrl) == "string" and Cfg.webhookUrl ~= "" and Fn.sendDiscordReply then
+     Fn.sendDiscordReply("SPTS Guardian Update", gMsg, 3447003)
+    end
+   end
+   State.lastGuardianAlertText = guardTxt
+  end
   State.lastStatsText = statsTxt
   State.lastGuardianText = guardTxt
   if UI.updateDashboard then UI.updateDashboard() end
@@ -11766,10 +12959,12 @@ local function heartbeatBody()
  if (Cfg.autoDailyQuests or Cfg.autoWeeklyQuests) and Fn.heartbeatDailyWeeklyQuests(now, char, hum, root, hpPct, hpRatio, hpDrop1s) then return end
  if Cfg.autoBasicQuests and Fn.heartbeatBasicQuests(now, char, hum, root, hpPct) then return end
  if Cfg.trainEnabled.BT then
+  State.activeTrainStat = "BT"
+  Fn.syncActiveStatTransition("BT")
   if State.fsWeightFlightActive then Fn.stopNativeFlight(char, hum, root, now) end
   State.wasLoopActive = true
   local isChainedBT = State.chainEquipped or (State.btCurrentPick and (State.btCurrentPick.chain or 0) > 0)
-  local lethalBT = (State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn
+  local lethalBT = isChainedBT and Fn.isBtChainedRetreatLethal(State.zoneArrivalTick, now, hpRatio, hpDrop1s, recentDangerWarn) or ((State.zoneArrivalTick > 0 and (now - State.zoneArrivalTick) < 10.0) or hpDrop1s >= 0.25 or recentDangerWarn)
   if not State.resting then
    if isChainedBT and (hpRatio < 0.45 or (hpDrop1s >= 0.12 and hpRatio < 0.70) or hpDrop1s >= 0.22) then
     Fn.triggerEmergencyRetreat(lethalBT and "Lethal Chained BT" or "Chained BT Drain", "BT", btVal, lethalBT)
@@ -11780,14 +12975,17 @@ local function heartbeatBody()
    State.resting = false
    State.retreatReason = nil
    State.retreatLiftY = nil
+   State.hpSamples = {}
    if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP then Fn.unequipWeights() end
+   if not Cfg.trainEnabled.FS then Fn.unequipFistWeights() end
+   if not Cfg.trainEnabled.PP then Fn.stopMeditation() end
   end
   if State.resting then
    stepRestAtSafePos("Resting", true, true)
    return
   else
    local zoneName, targetPos, _, chainTier, reqErr, zonePart, needsPad = Fn.resolveStatZone("BT")
-   if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; Fn.unequipChain() end
+   if zoneName ~= State.lastZoneName then State.lastZoneName = zoneName; State.zoneArrivalTick = 0; State.btInZoneTick = 0; State.hpSamples = {}; Fn.unequipChain(true) end
    local btPinned = (Cfg.selectedArea.BT == "Pinned")
    local fbTag = State.btFallbackFrom and (" [Fallback: " .. State.btFallbackFrom .. "]") or ""
    if reqErr or not targetPos then
@@ -11813,6 +13011,7 @@ local function heartbeatBody()
   end
  end
  if Cfg.monsterFarmEnabled then
+  Fn.syncActiveStatTransition("Monster")
   State.wasLoopActive = true
   local tierId, skipReason, activeMQ = Fn.resolveMonsterTargetTier(Cfg.selectedMonster)
   if tierId then
@@ -11891,6 +13090,7 @@ local function heartbeatBody()
    end
   end
  elseif Cfg.rangedSphereEnabled then
+  Fn.syncActiveStatTransition("Sphere")
   State.wasLoopActive = true
   if not State.resting and (hpRatio < 0.30 or (hpDrop1s >= 0.20 and hpRatio < 0.45)) then
    Fn.triggerEmergencyRetreat("Ranged Sphere Low HP", nil, nil)
@@ -11908,6 +13108,7 @@ local function heartbeatBody()
   Fn.stopSoulAttack()
  end
  local activePosStat = Cfg.trainEnabled.FS and "FS" or (Cfg.trainEnabled.PP and "PP" or nil)
+ if activePosStat then State.activeTrainStat = activePosStat; Fn.syncActiveStatTransition(activePosStat) end
  if activePosStat then
   State.wasLoopActive = true
   if not State.resting and (hpRatio < 0.40 or (hpDrop1s >= 0.18 and hpRatio < 0.60) or hpDrop1s >= 0.30) then
@@ -11916,7 +13117,10 @@ local function heartbeatBody()
    State.resting = false
    State.retreatReason = nil
    State.retreatLiftY = nil
+   State.hpSamples = {}
    if not Cfg.trainEnabled.MS and not Cfg.trainEnabled.JP then Fn.unequipWeights() end
+   if not Cfg.trainEnabled.FS then Fn.unequipFistWeights() end
+   if not Cfg.trainEnabled.PP then Fn.stopMeditation() end
   end
   if State.resting then
    stepRestAtSafePos(activePosStat .. " Rest", true, false)
@@ -11944,6 +13148,7 @@ local function heartbeatBody()
     and (Fn.getBestFistWeightTier(fsVal) > 0) and (Fn.findTool("Fist Training2") ~= nil)
     and Fn.isFlightUnlocked()
    if isFsWeightSky then
+    if State.chainEquipped or State.activeChainTier > 0 or select(2, Fn.findTool("BTWeight")) then Fn.unequipChain(true) end
     Fn.clearZonePad()
     Fn.clearFloatMover(hum, root)
     State.fsWeightFlightActive = true
@@ -11994,12 +13199,15 @@ local function heartbeatBody()
  Fn.clearFloatMover(hum, root)
  if State.fsWeightFlightActive or State.nativeTravelActive or State.flightActive or State.flightSteerTarget then Fn.stopNativeFlight(char, hum, root, now) end
  if Cfg.trainEnabled.MS or Cfg.trainEnabled.JP then
+  State.activeTrainStat = Cfg.trainEnabled.MS and "MS" or "JP"
+  Fn.syncActiveStatTransition(State.activeTrainStat)
   State.wasLoopActive = true
   Fn.runStationaryTraining({}, now, char, hum, root, msVal, jpVal, fsVal)
   local running = (Cfg.trainEnabled.MS and Cfg.trainEnabled.JP) and "MS+JP" or (Cfg.trainEnabled.MS and "MS" or "JP")
   Fn.setStatus(("Status: Training %s (W:%s) | HP: %d%%"):format(running, State.activeWeightLabel, hpPct))
   return
  end
+ Fn.syncActiveStatTransition(nil)
  if State.wasLoopActive or State.resting or State.floatActive or State.flightActive or State.fsWeightFlightActive or State.nativeTravelActive or State.flightSteerTarget ~= nil or State.meditating or State.soulLockPart ~= nil or (root and root:FindFirstChild(Const.BV_NAME) ~= nil) then
   if State.fsWeightFlightActive or State.nativeTravelActive or State.flightActive or State.flightSteerTarget ~= nil then Fn.stopNativeFlight(char, hum, root, now) end
   State.flightSteerTarget = nil
@@ -12019,7 +13227,7 @@ local function heartbeatBody()
  end
  Fn.setStatus(("Status: Idle | HP: %d%%"):format(hpPct))
 end
--- spts-v9 module: 21-startup-effects - connection wiring, load notification and startup toast
+-- Section: 21-startup-effects - connection wiring, load notification and startup toast
 Conn.hbConn = Svc.RunService.Heartbeat:Connect(function()
  if State.destroyed or not UI.screenGui or not UI.screenGui.Parent then
   Fn.cleanup()
